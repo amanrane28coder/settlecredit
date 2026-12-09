@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+@page { size: A4; margin: 8mm 11mm; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 8.1pt; line-height: 1.2; color: #111; margin: 0; }
+h1 { font-size: 14pt; margin: 0 0 1mm 0; }
+.sub { font-size: 9pt; color: #444; margin: 0 0 3mm 0; }
+h2 { font-size: 9.2pt; margin: 1.8mm 0 0.6mm 0; color: #0b3d91; border-bottom: 0.6pt solid #0b3d91; padding-bottom: 0.4mm; }
+p, li { margin: 0 0 1.1mm 0; }
+ul { margin: 0 0 1mm 4mm; padding: 0; }
+b { color: #000; }
+.kpi { font-size: 9.5pt; }
+.foot { font-size: 7.2pt; color: #555; border-top: 0.6pt solid #999; margin-top: 2.5mm; padding-top: 1.2mm; }
+</style></head><body>
+<h1>SettleCredit — credit that arrives when the need does</h1>
+<p class="sub">Paytm Build for India AI Hackathon &middot; Problem Statement 3: Credit — grow the book and the segments &middot; Team Void — Aman Rane, Harsh Gosavi &middot; Event: Dec 20, 2026, Andheri East</p>
+
+<h2>1. Customer &amp; the problem</h2>
+<p>The small Paytm merchant — kirana, pharmacy, electronics shop — with 6+ months of QR / Soundbox settlements but no ITR, no GST file, no credit history a bank will read. Needs are small, urgent, predictable: a supplier invoice tomorrow, stock before a festival, rent at month-end. Today the options are distributor informal credit, a moneylender, or a lost sale. The cash-flow evidence already exists — it sits in Paytm's settlement data, unused for underwriting. Only <b>3.6 crore of 8.7 crore</b> registered MSMEs have ever accessed formal credit.</p>
+
+<h2>2. Market &amp; size of prize</h2>
+<p><b>~₹30 lakh crore</b> MSME credit gap, ~24% of demand unmet (SIDBI, May 2025). Beachhead: Paytm's <b>~4.5 crore active merchants</b>, of which <b>1.57 crore</b> are device / subscription merchants with the richest settlement data. Flow already proven: merchant GMV ₹7.1 lakh crore in Q1 FY27; existing merchant loan disbursal ~₹4,500 crore / quarter — SettleCredit grows an existing book, it doesn't invent one. Capture: pre-approve lines for the <b>top 10% most stable Soundbox merchants</b> (~15.7 lakh), then widen down the stability curve as the model calibrates; 5% of device merchants drawing ₹1.5 lakh twice a year is a ~₹23,000 crore annual disbursal pool.</p>
+
+<h2>3. Why Paytm</h2>
+<p><b>Data:</b> live settlement cash flows for crores of merchants — the exact input underwriting needs, no standalone lender has it at this scale. <b>Distribution:</b> 4.5 crore merchants already open the Paytm for Business app and hear their Soundbox daily; the offer lives where the money lands. <b>Collection rail:</b> repayment is a settlement deduction inside Paytm's own flow — structurally lower delinquency than an EMI that depends on the borrower remembering to pay. <b>Trust + partners:</b> existing NBFC / bank lending partnerships and an LSP setup already disbursing ~₹4,500 crore a quarter.</p>
+
+<h2>4. Regulatory &amp; partner route</h2>
+<p>Paytm is a <b>loan service provider / distributor, not the lender</b>. Loans sit on partner NBFCs / banks (e.g. Aditya Birla Finance, Piramal Capital), under <b>RBI LSP and Digital Lending Guidelines</b>: partner-issued KFS, direct disbursal to the merchant's bank account, no Paytm balance-sheet lending, no new licence needed. FLDG, where used, stays within the RBI cap. Open questions for the panel: partner appetite for fully settlement-linked repayment schedules, and FLDG structuring for a revolving (vs term) product.</p>
+
+<h2>5. Business case</h2>
+<p><b>Revenue:</b> sourcing + collection fee per loan from the lending partner, on every disbursal — Paytm's existing merchant-lending model, extended to a revolving line. <b>Repeat engine:</b> repeat borrowers already account for &gt;50% of merchant disbursals; a revolving line is built for exactly that behaviour, so acquisition cost is paid once and revenue repeats. <b>Costs:</b> model inference on data Paytm already collects, near-zero CAC inside the merchant app, collections as automated deductions, not field agents. <b>Customer value:</b> partner APR with total interest shown before acceptance — cheaper and safer than informal credit, no bounce penalties.</p>
+
+<h2>6. Product &amp; the AI core</h2>
+<p>Pre-approved revolving line: draw any amount up to the limit in one tap; repay automatically as 5–15% of daily settlements; redraw repaid principal instantly. <b>AI job 1 — underwriting:</b> stability, volatility, growth, repeat-customer share, supplier-cycle regularity scored from settlements alone. <b>Remove the AI and there is no score, no limit, no product</b> — the prototype's Remove-the-AI toggle proves it live. <b>AI job 2 — timing:</b> trigger detection (invoice due, stock-out risk, festival spike) raises the offer at the moment of need, with a confidence score. <b>AI job 3 — protection:</b> a settlement-drop guard pauses deductions on bad days instead of bouncing them. Every merchant sees each factor and its weight. <b>Verified:</b> ₹18,000 draw accepted; Advance 7 days repaid ₹5,227 (₹18,000 → ₹12,828 outstanding).</p>
+
+<h2>7. Key risks — and the mitigation built in</h2>
+<ul>
+<li><b>Settlements drop sharply:</b> deductions are a % of that day's settlements, never fixed; a day &gt;40% below average auto-pauses the deduction, no penalty.</li>
+<li><b>Over-lending:</b> the AI stability score caps the line; redraws only against repaid principal.</li>
+<li><b>Partner concentration:</b> pilot launches on two NBFC routes; Paytm's LSP fee is partner-agnostic, so one partner pausing degrades capacity, not the product.</li>
+<li><b>Misuse / fraud:</b> 6+ months of history on the same account and device required; repayment collected at source.</li>
+<li><b>Regulatory change:</b> Paytm lends nothing itself — LSP model under RBI Digital Lending Guidelines.</li>
+</ul>
+
+<h2>8. First pilot — 45 days, one cohort, one kill metric</h2>
+<p><b>Who:</b> 5,000 Soundbox merchants in Mumbai / Thane, 6+ months of settlement history, stability score ≥ 70. <b>Lines:</b> ₹25,000–₹2,00,000, one-tap draw, 10% default repay rate. <b class="kpi">Kill metric: 30-day delinquency — target &lt; 2.5%, kill if &gt; 4%.</b> Secondary: offer take-up ≥ 8%. If delinquency exceeds 4% at the day-45 readout, new draws stop and underwriting goes back for recalibration; under 2.5%, the pilot earns the right to scale. <b>What we need:</b> Team Void + 1 data scientist and 1 risk reviewer from Paytm's lending team; one NBFC partner on revolving-line terms; anonymised settlement histories for calibration. Pilot cost is partner onboarding, KFS / compliance review, and merchant support — not new platform build.</p>
+
+<p class="foot">Demo: <b>index.html</b> in the repo (single file, no server). Repo: https://github.com/amanrane28coder/settlecredit — Sources: SIDBI, May 2025; Paytm disclosures; RBI Digital Lending Guidelines. Demo data simulated; no real money. Scoring framework unpublished as of Dec 8, 2026.</p>
+</body></html>
