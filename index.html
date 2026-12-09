@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>SettleCredit — Problem Statement 3 Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f9; --surface:#ffffff; --surface2:#f6f9fc; --ink:#0b1f3a; --muted:#5b6b82; --line:#dbe4ef;
+  --navy:#002e6e; --navy2:#072654; --blue:#00b9f1; --blue-dark:#0090c8; --teal:#00bfa6; --teal-dark:#008f7d;
+  --amber:#b7791f; --amber-bg:#fff6e0; --red:#c62828; --red-bg:#fdecec; --green:#0e7c4a; --green-bg:#e6f6ee;
+  --chip:#e8f4fd; --shadow:0 8px 28px rgba(7,38,84,.08); --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#081426; --surface:#0f2138; --surface2:#132a47; --ink:#eaf2fb; --muted:#9db1c9; --line:#24405f;
+    --navy:#0a2f63; --navy2:#061a36; --chip:#14365e; --amber-bg:#3a2f10; --red-bg:#3d1717; --green-bg:#0f2f22;
+    --shadow:0 8px 28px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:clip}
+.card{min-width:0;overflow:hidden}
+.factor-head{flex-wrap:wrap}
+.factor-head>span:first-child{min-width:0;overflow-wrap:anywhere}
+.kv>span{min-width:0;overflow-wrap:anywhere}
+.score-wrap{flex-wrap:wrap}
+.scrollbox{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+td,th{overflow-wrap:anywhere}
+button,[role="button"],select,input:not([type="checkbox"]){min-height:44px}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+a{color:var(--blue-dark)}
+@media(prefers-color-scheme:dark){a{color:var(--blue)}}
+
+/* Header */
+.hero{background:linear-gradient(135deg,var(--navy2) 0%,var(--navy) 58%,#00508f 100%);color:#fff;padding:22px 18px 26px}
+.hero-inner{max-width:1120px;margin:0 auto}
+.hero-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff}
+.badge.sim{background:#ffd54d;color:#3a2a00;border-color:#ffd54d}
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.02;margin:16px 0 8px;letter-spacing:-.02em;font-weight:800}
+.hero h1 span{color:var(--blue)}
+.hero p.lede{margin:0;max-width:720px;font-size:16px;line-height:1.55;color:#d7e7f7}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+@media(max-width:640px){.hero-stats{grid-template-columns:1fr 1fr}.hero-stats div:last-child{grid-column:1/-1}}
+.hero-stats>div{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px}
+.hero-stats b{display:block;font-size:19px}
+.hero-stats small{color:#bcd6f2;font-weight:600}
+
+main{max-width:1120px;margin:0 auto;padding:18px 14px 40px}
+section{margin-top:22px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sec-head h2{margin:0;font-size:21px;letter-spacing:-.01em}
+.sec-head p{margin:2px 0 0;color:var(--muted);font-size:13.5px;font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:14px}
+.grid2b{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:860px){.grid2,.grid2b{grid-template-columns:1fr}}
+
+/* Merchant switcher */
+.switcher{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:700px){.switcher{grid-template-columns:1fr}}
+.merchant{ text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:14px;cursor:pointer;color:var(--ink);font-family:inherit;width:100%}
+.merchant:hover{border-color:var(--blue)}
+.merchant.active{border-color:var(--blue-dark);background:var(--chip)}
+.merchant .m-name{font-weight:800;font-size:16px;display:block}
+.merchant .m-meta{color:var(--muted);font-size:13px;font-weight:600;display:block;margin-top:2px}
+.merchant .m-avg{font-weight:800;font-size:15px;display:block;margin-top:8px;color:var(--navy)}
+@media(prefers-color-scheme:dark){.merchant .m-avg{color:var(--blue)}}
+.avatar{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#fff;margin-bottom:8px;font-size:15px}
+.av1{background:#002e6e}.av2{background:#7b3fe4}.av3{background:#008f7d}
+
+/* Stats */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+@media(max-width:700px){.stat-row{grid-template-columns:1fr 1fr}}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat small{display:block;color:var(--muted);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.stat b{font-size:19px;display:block;margin-top:4px}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:600}
+canvas#chart{width:100%;height:230px;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-weight:700;margin-top:8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+
+/* Underwriting */
+.score-wrap{display:flex;gap:16px;align-items:center}
+.score-ring{width:96px;height:96px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.score-ring::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--surface)}
+.score-num{position:relative;z-index:1;text-align:center}
+.score-num b{font-size:26px;display:block;line-height:1}
+.score-num small{font-weight:700;color:var(--muted);font-size:11px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.kv:last-child{border-bottom:none}
+.kv span{color:var(--muted);font-weight:600}
+.kv b{font-weight:800;text-align:right}
+.factor{margin-top:12px}
+.factor-head{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;gap:8px}
+.factor-head span:last-child{color:var(--muted);white-space:nowrap}
+.bar{height:8px;border-radius:99px;background:var(--line);margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--teal))}
+
+/* Triggers */
+.trigger{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.trigger:last-child{border-bottom:none;padding-bottom:2px}
+.t-icon{width:42px;height:42px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;background:var(--chip)}
+.trigger-body{flex:1;min-width:0}
+.trigger-body h3{margin:0;font-size:15.5px}
+.trigger-body p{margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.5;font-weight:600}
+.conf{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--green-bg);color:var(--green)}
+@media(prefers-color-scheme:dark){.conf{color:#5fd598}}
+.offer{margin-top:10px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.offer b{font-size:14.5px}
+.offer small{display:block;color:var(--muted);font-weight:600}
+.btn{border:none;cursor:pointer;font-family:inherit;font-weight:800;border-radius:11px;padding:10px 16px;font-size:14px;background:var(--navy);color:#fff;min-height:44px}
+.btn:hover{opacity:.92}
+.btn.primary{background:linear-gradient(90deg,var(--blue-dark),var(--teal-dark));color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.small{padding:8px 13px;min-height:40px;font-size:13px}
+
+/* Draw flow */
+.balance-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:640px){.balance-grid{grid-template-columns:1fr}}
+.balance-grid>div{border-radius:12px;padding:14px;border:1px solid var(--line);background:var(--surface2)}
+.balance-grid small{font-weight:700;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;display:block}
+.balance-grid b{font-size:22px;display:block;margin-top:4px}
+label.flabel{font-weight:800;font-size:13.5px;display:block;margin:14px 0 6px}
+input[type=range]{width:100%;accent-color:var(--blue-dark);min-height:32px}
+.amount-row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.amount-row input[type=number]{flex:1;min-width:150px;font-family:'IBM Plex Mono',monospace;font-size:19px;font-weight:600;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 13px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;min-height:40px}
+.chip-btn.active{border-color:var(--blue-dark);background:var(--chip)}
+select{font-family:inherit;font-weight:700;padding:10px;border:1.5px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);width:100%}
+.sim-box{background:var(--navy2);color:#eaf2fb;border-radius:14px;padding:16px;margin-top:16px}
+@media(prefers-color-scheme:dark){.sim-box{background:#061a36;border:1px solid var(--line)}}
+.sim-box h3{margin:0 0 10px;font-size:15px;color:#fff}
+.sim-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:560px){.sim-grid{grid-template-columns:1fr}}
+.sim-grid small{color:#9fc3e8;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;display:block}
+.sim-grid b{font-size:19px;display:block;margin-top:3px;color:#fff}
+.sim-box p{font-size:13px;color:#c4daf2;line-height:1.55;margin:12px 0 0}
+.alert{border-radius:12px;padding:12px 14px;font-size:13.5px;font-weight:700;line-height:1.5;margin-top:12px;display:none}
+.alert.show{display:block}
+.alert.warn{background:var(--amber-bg);color:var(--amber);border:1px solid #ecd28a}
+.alert.bad{background:var(--red-bg);color:var(--red);border:1px solid #f0b4b4}
+.alert.good{background:var(--green-bg);color:var(--green);border:1px solid #a9dcc2}
+@media(prefers-color-scheme:dark){.alert.warn{color:#ffd54d}.alert.bad{color:#ff9a9a}.alert.good{color:#5fd598}}
+
+/* Ledger / schedule */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;padding:8px 6px;border-bottom:2px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid var(--line);font-weight:600;vertical-align:top}
+td.num,th.num{text-align:right;font-family:'IBM Plex Mono',monospace;font-size:13px}
+.empty{color:var(--muted);font-weight:600;font-size:14px;padding:14px 0 4px}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px}
+.pill.draw{background:var(--chip);color:var(--navy)}
+.pill.repay{background:var(--green-bg);color:var(--green)}
+.pill.guard{background:var(--amber-bg);color:var(--amber)}
+@media(prefers-color-scheme:dark){.pill.draw{color:#8ec9f5}.pill.repay{color:#5fd598}.pill.guard{color:#ffd54d}}
+.scrollbox{max-height:300px;overflow:auto}
+.simlog{font-size:13.5px;line-height:1.6}
+.simlog li{margin-bottom:6px;font-weight:600}
+.guard-banner{display:none;border-radius:12px;padding:12px 14px;font-weight:800;font-size:14px;margin-bottom:12px;background:var(--amber-bg);color:var(--amber);border:1px solid #ecd28a}
+.guard-banner.show{display:block}
+@media(prefers-color-scheme:dark){.guard-banner{color:#ffd54d}}
+
+/* Pitch */
+.pitch-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:860px){.pitch-grid{grid-template-columns:1fr}}
+.pitch-card h3{margin:0 0 8px;font-size:16px;display:flex;gap:9px;align-items:center}
+.pitch-num{width:28px;height:28px;flex:none;border-radius:9px;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.pitch-card p,.pitch-card li{font-size:14px;line-height:1.6;color:var(--ink)}
+.pitch-card p{margin:0}
+.pitch-card ul{margin:6px 0 0;padding-left:18px}
+.pitch-card li{margin-bottom:4px}
+.kill{background:var(--red-bg);border:1px solid #f0b4b4;border-radius:12px;padding:12px 14px;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--red);line-height:1.55}
+@media(prefers-color-scheme:dark){.kill{color:#ff9a9a}}
+footer{max-width:1120px;margin:0 auto;padding:0 14px 30px;color:var(--muted);font-size:12.5px;line-height:1.7;font-weight:600}
+footer h3{color:var(--ink);font-size:14px}
+.note{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.55}
+
+/* Judge walkthrough */
+.walk{position:sticky;top:8px;z-index:60;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px 14px}
+.walk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.walk-head b{font-size:15px}
+.walk-head span{color:var(--muted);font-size:12.5px;font-weight:600}
+.walk-steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.wstep{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:7px 11px;font-weight:800;font-size:12.5px;cursor:pointer;font-family:inherit;min-height:38px}
+.wstep:hover{border-color:var(--blue)}
+.wstep.active{border-color:var(--blue-dark);background:var(--chip)}
+.walk-nav{display:flex;gap:8px;flex:none}
+section[id],.card[id]{scroll-margin-top:150px}
+.flash{animation:flashring 2.2s ease}
+@keyframes flashring{0%,70%{box-shadow:0 0 0 3px var(--blue),var(--shadow)}100%{box-shadow:var(--shadow)}}
+@media (prefers-reduced-motion: reduce){.flash{animation:none}}
+
+/* AI on/off switch */
+.ai-toggle{display:flex;align-items:center;gap:12px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px}
+.switch{position:relative;width:52px;height:30px;flex:none;border-radius:999px;border:none;background:#9db1c9;cursor:pointer;padding:0;min-height:30px}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:left .18s ease}
+.switch[aria-checked="true"]{background:var(--teal-dark)}
+.switch[aria-checked="true"]::after{left:25px}
+
+/* Key risks */
+.risk-row{display:grid;grid-template-columns:1fr 1.35fr;gap:4px 18px;padding:13px 0;border-bottom:1px solid var(--line)}
+.risk-row:last-child{border-bottom:none;padding-bottom:2px}
+.risk-row:first-of-type{padding-top:2px}
+@media(max-width:700px){.risk-row{grid-template-columns:1fr}}
+.risk-row h4{margin:0;font-size:15px}
+.risk-row p{margin:3px 0 0;font-size:13.5px;color:var(--muted);font-weight:600;line-height:1.5}
+.risk-row .mit{font-size:13.5px;line-height:1.55;font-weight:600}
+.risk-row .mit b{color:var(--green)}
+@media(prefers-color-scheme:dark){.risk-row .mit b{color:#5fd598}}
+
+/* Pilot dashboard */
+.pilot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:860px){.pilot-grid{grid-template-columns:1fr 1fr}}
+.pilot-tile{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.pilot-tile small{display:block;color:var(--muted);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.pilot-tile b{font-size:19px;display:block;margin-top:4px;line-height:1.25}
+.pilot-tile span{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.5;display:block;margin-top:5px}
+.kill-tile{grid-column:span 2;background:var(--red-bg);border-color:#f0b4b4}
+.kill-tile b{color:var(--red);font-size:23px}
+.kill-tile span{color:var(--ink)}
+@media(max-width:560px){.kill-tile{grid-column:1/-1}}
+.pilot-plan{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media(max-width:700px){.pilot-plan{grid-template-columns:1fr}}
+.pilot-plan>div{border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+.pilot-plan b{font-size:14px}
+.pilot-plan p{margin:4px 0 0;font-size:13px;color:var(--muted);font-weight:600;line-height:1.55}
+
+/* Panel Q&A */
+.qa-item{padding:12px 0;border-bottom:1px solid var(--line)}
+.qa-item:last-child{border-bottom:none;padding-bottom:2px}
+.qa-item:first-of-type{padding-top:2px}
+.qa-tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--blue-dark)}
+@media(prefers-color-scheme:dark){.qa-tag{color:var(--blue)}}
+.qa-item h4{margin:3px 0 0;font-size:15.5px}
+.qa-item p{margin:4px 0 0;font-size:14px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="badges">
+        <span class="badge">Paytm Build for India AI Hackathon · Mumbai</span>
+        <span class="badge">Problem Statement 3 · Credit</span>
+      </div>
+      <span class="badge sim">⚠ Simulated demo data — no real money</span>
+    </div>
+    <h1>Settle<span>Credit</span></h1>
+    <p class="lede">A pre-approved revolving credit line for Paytm merchants, underwritten by AI on live QR / UPI settlement cash flows — no ITR, no GST papers. The money is already approved <em>before</em> the need arises, and it surfaces on its own at the moment of need: a supplier bill due tomorrow, stock running out, rent day. Repayment is automatic — a small % of each day's settlements.</p>
+    <div class="hero-stats">
+      <div><b>₹30 lakh crore</b><small>MSME credit gap — ~24% of demand unmet (SIDBI, May 2025)</small></div>
+      <div><b>3.6 cr of 8.7 cr</b><small>registered MSMEs have ever accessed formal credit</small></div>
+      <div><b>4.5 crore</b><small>Paytm active merchants already showing cash flows daily</small></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- JUDGE WALKTHROUGH -->
+<div class="walk" aria-label="Judge walkthrough">
+  <div class="walk-head">
+    <div><b>Judge walkthrough</b> <span>— steps 1–7 follow the page's published case-study order; steps 8–9 (Product + AI core, then the live demo) are the functional prototype that follows the case study. Click through, or use Next.</span></div>
+    <div class="walk-nav">
+      <button class="btn ghost small" id="walkPrev">← Prev</button>
+      <button class="btn small" id="walkNext">Next step →</button>
+    </div>
+  </div>
+  <div class="walk-steps" id="walkSteps"></div>
+  <p class="note" id="walkCaption" style="margin:9px 0 0"></p>
+</div>
+
+<!-- 1. MERCHANT SWITCHER -->
+<section aria-label="Merchant switcher" id="live-demo">
+  <div class="sec-head">
+    <div><h2>1 · Pick a merchant</h2><p>Three personas. Switching recomputes the chart, underwriting, triggers and credit line.</p></div>
+  </div>
+  <div class="switcher" id="switcher" role="tablist"></div>
+</section>
+
+<!-- 2. CHART + UNDERWRITING -->
+<section aria-label="Settlements and underwriting">
+  <div class="grid2">
+    <div class="card">
+      <div class="sec-head" style="margin-bottom:6px">
+        <div><h2 style="font-size:18px">90-day settlement history</h2><p id="chartSub">Daily QR / UPI settlements settled to the merchant's account</p></div>
+      </div>
+      <canvas id="chart" aria-label="90 day settlement chart"></canvas>
+      <div class="legend"><span><i class="dot" style="background:#00b9f1"></i>Daily settlement</span><span><i class="dot" style="background:#002e6e"></i>7-day average</span><span><i class="dot" style="background:#00bfa6"></i>Weekend</span></div>
+      <div class="stat-row">
+        <div class="stat"><small>Avg daily settlement</small><b class="mono" id="stAvg">—</b><span>last 90 days</span></div>
+        <div class="stat"><small>90-day total</small><b class="mono" id="stTotal">—</b><span>via Paytm QR / Soundbox</span></div>
+        <div class="stat"><small>Best day</small><b class="mono" id="stBest">—</b><span id="stBestDay">—</span></div>
+        <div class="stat"><small>Active days</small><b class="mono" id="stActive">—</b><span>of last 90 days</span></div>
+      </div>
+      <p class="note" style="margin-top:12px">Weekly seasonality is visible in every persona — weekend peaks for retail, weekday peaks for the pharmacy's clinic-hours trade. The AI model reads this pattern instead of asking for documents the merchant doesn't have.</p>
+    </div>
+
+    <div class="card" id="ai-core">
+      <div class="sec-head" style="margin-bottom:10px"><div><h2 style="font-size:18px">AI underwriting</h2><p>Scored only on settlement behaviour · no ITR / GST</p></div></div>
+      <div class="ai-toggle">
+        <button class="switch" id="aiSwitch" role="switch" aria-checked="true" aria-label="Toggle AI underwriting, triggers and guard"></button>
+        <div style="flex:1;min-width:180px"><b style="font-size:14px">AI core: <span id="aiStateLabel">ON</span></b><div class="note" id="aiStateNote">Underwriting, trigger detection and the settlement-drop guard are running. Switch AI off to run the remove-the-AI test live.</div></div>
+      </div>
+      <div class="score-wrap">
+        <div class="score-ring" id="scoreRing"><div class="score-num"><b id="scoreNum">—</b><small>/ 100 STABILITY</small></div></div>
+        <div style="flex:1;min-width:0">
+          <div class="kv"><span>Volatility (CV)</span><b class="mono" id="uwVol">—</b></div>
+          <div class="kv"><span>Growth trend (90d)</span><b class="mono" id="uwGrowth">—</b></div>
+          <div class="kv"><span>Decision</span><b id="uwDecision" style="color:var(--green)">—</b></div>
+        </div>
+      </div>
+      <div style="margin-top:8px">
+        <div class="kv"><span>Approved credit limit</span><b class="mono" id="uwLimit" style="font-size:17px">—</b></div>
+        <div class="kv"><span>APR (partner NBFC)</span><b class="mono" id="uwApr">—</b></div>
+        <div class="kv"><span>Max single draw</span><b class="mono" id="uwMaxDraw">—</b></div>
+        <div class="kv"><span>Auto-repay rate</span><b>5% – 15% of daily settlements</b></div>
+      </div>
+      <h3 style="font-size:14px;margin:16px 0 2px">Why this limit? — factor explainability</h3>
+      <p class="note" style="margin:0 0 4px">Every factor, its score and its weight in the model. Shown to the merchant in plain language — no black box.</p>
+      <div id="factors"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. TRIGGER FEED -->
+<section aria-label="Trigger feed">
+  <div class="card">
+    <div class="sec-head">
+      <div><h2 style="font-size:19px">2 · Moments of need — detected by AI</h2><p>SettleCredit doesn't wait for an application. It watches settlements, stock and payment patterns and raises a pre-approved offer when a need is predicted.</p></div>
+    </div>
+    <div id="triggers"></div>
+  </div>
+</section>
+
+<!-- 4. DRAW FLOW -->
+<section aria-label="Draw flow">
+  <div class="card">
+    <div class="sec-head">
+      <div><h2 style="font-size:19px">3 · Draw in one tap</h2><p>Pick an amount, see exactly how it repays from future settlements, then accept. Balances, ledger and schedule update instantly.</p></div>
+    </div>
+
+    <div class="balance-grid">
+      <div><small>Available to draw</small><b class="mono" id="balAvailable">—</b></div>
+      <div><small>Outstanding (drawn)</small><b class="mono" id="balOutstanding">—</b></div>
+      <div><small>Total repaid so far</small><b class="mono" id="balRepaid">—</b></div>
+    </div>
+
+    <div class="grid2b">
+      <div>
+        <label class="flabel" for="drawAmount">Draw amount (₹)</label>
+        <div class="amount-row">
+          <input type="number" id="drawAmount" min="1000" step="500" inputmode="numeric">
+        </div>
+        <input type="range" id="drawSlider" min="1000" step="500" aria-label="Draw amount slider">
+        <div class="chips" id="quickChips"></div>
+
+        <label class="flabel" for="repayRate">Auto-repay rate — share of each day's settlements</label>
+        <select id="repayRate">
+          <option value="0.05">5% of daily settlements — gentlest, longest tenure</option>
+          <option value="0.10" selected>10% of daily settlements — recommended</option>
+          <option value="0.15">15% of daily settlements — fastest, least interest</option>
+        </select>
+        <p class="note" style="margin-top:8px">Deductions pause automatically if a day's settlements fall more than 40% below the merchant's average (see simulator below). No penalty, no bounce charge — the tenure simply extends.</p>
+      </div>
+
+      <div>
+        <div class="sim-box">
+          <h3>Repayment simulation — live</h3>
+          <div class="sim-grid">
+            <div><small>Daily deduction (est.)</small><b class="mono" id="simDaily">—</b></div>
+            <div><small>Days to repay</small><b class="mono" id="simDays">—</b></div>
+            <div><small>Total interest</small><b class="mono" id="simInterest">—</b></div>
+          </div>
+          <p id="simExplain">—</p>
+        </div>
+        <div class="alert" id="drawAlert" role="status"></div>
+        <button class="btn primary" id="acceptBtn" style="width:100%;margin-top:14px;font-size:16px;padding:14px">Accept draw — credit my Paytm account</button>
+        <p class="note" style="margin-top:8px;text-align:center">Loan is disbursed by the partner NBFC / bank. Paytm acts only as loan service provider (LSP). Full KFS + charges shown before acceptance in the live product.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. SIMULATOR + LEDGER -->
+<section aria-label="Advance time simulator">
+  <div class="grid2">
+    <div class="card">
+      <div class="sec-head">
+        <div><h2 style="font-size:18px">4 · Advance 7 days</h2><p>Settlements arrive, auto-deductions run, outstanding falls.</p></div>
+        <button class="btn" id="advanceBtn">▶ Advance 7 days</button>
+      </div>
+      <div class="guard-banner" id="guardBanner">🛡 Settlement-drop guard triggered — deductions paused on low-settlement days. No penalty; tenure extends.</div>
+      <p class="note" id="simDayLabel" style="margin-top:0">Simulation day 0 of the credit line. Press advance to run a week of settlements.</p>
+      <ul class="simlog" id="simLog" style="margin:10px 0 0;padding-left:20px"></ul>
+      <div id="simEmpty" class="empty">No days simulated yet for this merchant.</div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head"><div><h2 style="font-size:18px">Ledger</h2><p>Every draw, deduction and guard event</p></div></div>
+      <div class="scrollbox">
+        <table>
+          <thead><tr><th>Event</th><th>Detail</th><th class="num">Amount</th><th class="num">Outstanding</th></tr></thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+        <div id="ledgerEmpty" class="empty">No activity yet — accept a draw to start the ledger.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="sec-head"><div><h2 style="font-size:18px">Repayment schedule — next instalments</h2><p>Projected from the merchant's average daily settlement at the chosen repay rate. Actual deductions move with actual settlements.</p></div></div>
+    <div class="scrollbox" style="max-height:260px">
+      <table>
+        <thead><tr><th>Day</th><th>Expected settlement</th><th class="num">Deduction</th><th class="num">Interest part</th><th class="num">Balance after</th></tr></thead>
+        <tbody id="scheduleBody"></tbody>
+      </table>
+      <div id="scheduleEmpty" class="empty">Accept a draw to generate the repayment schedule.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PITCH -->
+<section aria-label="One page pitch">
+  <div class="sec-head">
+    <div><h2>One-page pitch — SettleCredit</h2><p>Paytm Build for India AI Hackathon · Problem Statement 3: Credit — grow the book and the segments · Team Void</p></div>
+  </div>
+  <div class="pitch-grid">
+
+    <div class="card pitch-card" id="cs-customer"><h3><span class="pitch-num">1</span>Customer and the Problem</h3>
+      <p><strong>Customer:</strong> the small Paytm merchant — kirana, pharmacy, electronics shop — with 6+ months of QR / Soundbox settlements but no ITR, no GST file, and no credit history a bank will read.</p>
+      <ul>
+        <li>Needs are small, urgent and predictable: a supplier invoice tomorrow, stock before a festival, rent at month-end. Today the options are the distributor's informal credit, a moneylender, or a lost sale.</li>
+        <li>Formal lending asks for documents this segment doesn't keep. The cash-flow evidence already exists — it sits in Paytm's settlement data, unused for underwriting.</li>
+        <li>Evidence of the gap: only <strong>3.6 crore of 8.7 crore</strong> registered MSMEs have ever accessed formal credit.</li>
+      </ul>
+    </div>
+
+    <div class="card pitch-card" id="cs-market"><h3><span class="pitch-num">2</span>Market and Size of Prize</h3>
+      <ul>
+        <li><strong>Gap:</strong> ~<strong>₹30 lakh crore</strong> MSME credit gap — about <strong>24% of demand</strong> unmet (SIDBI, May 2025).</li>
+        <li><strong>Beachhead:</strong> Paytm's ~<strong>4.5 crore active merchants</strong>, of which <strong>1.57 crore</strong> are device / subscription merchants with the richest settlement data.</li>
+        <li><strong>Flow already proven:</strong> merchant GMV of <strong>₹7.1 lakh crore in Q1 FY27</strong>; existing merchant loan disbursal already ~<strong>₹4,500 crore / quarter</strong> — SettleCredit grows an existing book, it doesn't invent one.</li>
+        <li><strong>Realistic capture:</strong> even 5% of device merchants drawing an average ₹1.5 lakh line twice a year is a ~₹23,000 crore annual disbursal pool.</li>
+        <li><strong>Capture path:</strong> Phase 1 pre-approves lines for the <strong>top 10% most stable Soundbox merchants</strong> (~15.7 lakh of the 1.57 crore device merchants) — the cohort whose settlement data is richest and whose default risk is lowest — then widens down the stability curve as the model calibrates.</li>
+      </ul>
+    </div>
+
+    <div class="card pitch-card"><h3><span class="pitch-num">3</span>The Product and the AI</h3>
+      <p><strong>Product:</strong> a pre-approved revolving line. Draw any amount up to the limit in one tap; repay automatically as 5–15% of daily settlements; redraw repaid principal instantly.</p>
+      <ul>
+        <li><strong>AI job 1 — underwriting:</strong> stability, volatility, growth, repeat-customer share and supplier-cycle regularity scored from settlements alone. Remove the AI and there is no score, no limit, no product.</li>
+        <li><strong>AI job 2 — timing:</strong> trigger detection (invoice due, stock-out risk, festival spike, rent-day low balance) raises the offer <em>at</em> the moment of need, with a confidence score — this answers PS3 bullet 1 directly.</li>
+        <li><strong>AI job 3 — protection:</strong> a settlement-drop guard pauses deductions on bad days instead of bouncing them.</li>
+        <li>Explainability is in-product: every merchant sees each factor and its weight behind their limit.</li>
+      </ul>
+    </div>
+
+    <div class="card pitch-card" id="cs-business"><h3><span class="pitch-num">4</span>Business Case</h3>
+      <ul>
+        <li><strong>Revenue:</strong> sourcing + collection fee per loan from the lending partner, on every disbursal — Paytm's existing merchant-lending model, extended to a revolving line.</li>
+        <li><strong>Repeat engine:</strong> repeat borrowers already account for <strong>&gt;50% of merchant disbursals</strong> — a revolving line is built for exactly that behaviour, so acquisition cost is paid once and revenue repeats.</li>
+        <li><strong>Costs:</strong> model inference on data Paytm already collects, Soundbox / app distribution (near-zero CAC inside the merchant app), and collections that are automated deductions, not field agents.</li>
+        <li><strong>Customer value:</strong> priced at partner APR with total interest shown before acceptance — cheaper and safer than informal credit, with no bounce penalties.</li>
+      </ul>
+    </div>
+
+    <div class="card pitch-card" id="cs-whypaytm"><h3><span class="pitch-num">5</span>Why Paytm</h3>
+      <ul>
+        <li><strong>Data:</strong> live settlement cash flows for crores of merchants — the exact input the underwriting needs, and no standalone lender has it at this scale.</li>
+        <li><strong>Distribution:</strong> 4.5 crore merchants already open the Paytm for Business app and hear their Soundbox daily; the offer lives where the money already lands.</li>
+        <li><strong>Collection rail:</strong> repayment is a settlement deduction inside Paytm's own flow — structurally lower delinquency than an EMI that depends on the borrower remembering to pay.</li>
+        <li><strong>Trust + partners:</strong> existing NBFC / bank lending partnerships and an LSP setup that already disburses ~₹4,500 crore a quarter.</li>
+      </ul>
+    </div>
+
+    <div class="card pitch-card" id="cs-regulatory"><h3><span class="pitch-num">6</span>Regulatory and Partner Route</h3>
+      <ul>
+        <li>Paytm is a <strong>loan service provider / distributor, not the lender</strong>. Loans sit on the books of partner NBFCs / banks (e.g. Aditya Birla Finance, Piramal Capital).</li>
+        <li>Built to <strong>RBI LSP and Digital Lending Guidelines (DLG)</strong> norms: partner-issued KFS, direct disbursal to the merchant's bank account, no Paytm balance-sheet lending.</li>
+        <li><strong>No new licence needed.</strong> First-loss default guarantee (FLDG), where used, stays within the RBI-capped limit.</li>
+        <li>Open questions for the panel: partner appetite for fully settlement-linked repayment schedules, and FLDG structuring for a revolving (vs term) product.</li>
+      </ul>
+    </div>
+
+    <div class="card pitch-card"><h3><span class="pitch-num">7</span>First Pilot</h3>
+      <ul>
+        <li><strong>Who:</strong> 5,000 Soundbox merchants in Mumbai / Thane with 6+ months of settlement history and stability score ≥ 70.</li>
+        <li><strong>Duration:</strong> 45 days (inside the 30–60 day window). Pre-approved lines ₹25,000 – ₹2,00,000, one-tap draw, 10% default repay rate.</li>
+        <li><strong>Prove metric:</strong> 30-day delinquency <strong>&lt; 2.5%</strong> — the one metric that proves or kills the idea (full dashboard below). <strong>Secondary:</strong> offer take-up ≥ 8% of pre-approved merchants.</li>
+      </ul>
+      <div class="kill">Kill / pause metric: stop new draws if 30-day delinquency exceeds 4%, or if take-up is below 8% of pre-approved offers — the first says the underwriting is wrong, the second says the timing / product is wrong.</div>
+    </div>
+
+    <div class="card pitch-card"><h3><span class="pitch-num">8</span>What You Need</h3>
+      <ul>
+        <li><strong>People:</strong> Team Void — Aman Rane, Harsh Gosavi — plus 1 data scientist and 1 risk reviewer from Paytm's lending team for the pilot.</li>
+        <li><strong>Data access:</strong> anonymised settlement histories for model calibration; Soundbox merchant cohort list for Mumbai / Thane.</li>
+        <li><strong>Partners:</strong> one NBFC partner signed on revolving-line terms (Aditya Birla Finance / Piramal Capital route already exists for term loans).</li>
+        <li><strong>Budget:</strong> prototype runs on existing Paytm infra — pilot cost is partner onboarding, KFS / compliance review, and merchant support, not new platform build.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- 7. KEY RISKS -->
+<section aria-label="Key risks" id="cs-risks">
+  <div class="card">
+    <div class="sec-head">
+      <div><h2 style="font-size:19px">Key risks — and the mitigation built in</h2><p>Every risk named, with the control already running in this prototype or in the product design.</p></div>
+    </div>
+    <div class="risk-row">
+      <div><h4>Settlements drop sharply</h4><p>A bad week — rain, a closure, a local disruption — cuts daily settlements, and a fixed EMI would bounce and damage the merchant.</p></div>
+      <div class="mit"><b>Mitigation — live above:</b> deductions are a % of that day's settlements, never a fixed amount; when a day falls more than 40% below the merchant's average, the guard auto-pauses the deduction with no penalty and the tenure extends. Run Advance 7 days to see it fire.</div>
+    </div>
+    <div class="risk-row">
+      <div><h4>Over-lending to a volatile merchant</h4><p>A generous line to an unstable shop converts a timing product into a default.</p></div>
+      <div class="mit"><b>Mitigation:</b> the limit is set by the AI stability score with volatility (CV, shown in the underwriting panel) capping how large a line a swingy pattern can support; draws are capped at the approved limit and redraws only release against repaid principal, so exposure cannot outrun proven settlements.</div>
+    </div>
+    <div class="risk-row">
+      <div><h4>Partner concentration</h4><p>If one NBFC partner pauses lending, disbursals stop and merchants lose trust in the offer.</p></div>
+      <div class="mit"><b>Mitigation:</b> the book is funded by partners, not Paytm — the pilot launches on two NBFC routes (Aditya Birla Finance / Piramal Capital pattern) and Paytm's LSP fee is partner-agnostic, so a single partner's pause degrades capacity, not the product.</div>
+    </div>
+    <div class="risk-row">
+      <div><h4>Misuse and fraud</h4><p>Draw-and-vanish behaviour, or a borrowed device farming pre-approved offers.</p></div>
+      <div class="mit"><b>Mitigation:</b> eligibility requires 6+ months of settlement history on the same account and device / Soundbox; draws are capped at the AI-approved limit; and repayment is collected at source from settlements, before cash can be diverted.</div>
+    </div>
+    <div class="risk-row">
+      <div><h4>Regulatory change</h4><p>RBI tightens digital-lending or FLDG norms mid-pilot.</p></div>
+      <div class="mit"><b>Mitigation:</b> Paytm lends nothing itself — LSP model under the RBI Digital Lending Guidelines, partner-issued KFS, disbursal straight to the merchant's bank account, and FLDG, where used, inside the RBI cap. A norms change lands on the partner structure, not on a Paytm lending licence.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. PILOT DASHBOARD -->
+<section aria-label="Pilot dashboard" id="cs-pilot">
+  <div class="card">
+    <div class="sec-head">
+      <div><h2 style="font-size:19px">First pilot — the smallest test</h2><p>45 days, one cohort, one metric that proves or kills the idea.</p></div>
+    </div>
+    <div class="pilot-grid">
+      <div class="pilot-tile kill-tile"><small>The one kill metric · 30-day delinquency</small><b>Target &lt; 2.5% — kill if &gt; 4%</b><span>If more than 4% of pilot loans are 30+ days past due at the day-45 readout, new draws stop and the underwriting model goes back for recalibration. Under 2.5%, the pilot earns the right to scale.</span></div>
+      <div class="pilot-tile"><small>Cohort</small><b>5,000 merchants</b><span>Soundbox merchants in Mumbai / Thane with 6+ months of settlement history and stability score ≥ 70</span></div>
+      <div class="pilot-tile"><small>Duration &amp; lines</small><b>45 days</b><span>Pre-approved lines ₹25,000 – ₹2,00,000 · one-tap draw · 10% default auto-repay rate</span></div>
+      <div class="pilot-tile"><small>Secondary metric · offer take-up</small><b>Target ≥ 8%</b><span>Share of pre-approved merchants who draw at least once. Below 8% with healthy credit says the timing or the offer is wrong, not the underwriting.</span></div>
+      <div class="pilot-tile"><small>Day-45 decision</small><b>Scale · fix · stop</b><span>Scale if delinquency &lt; 2.5% and take-up ≥ 8% · fix the trigger timing if credit holds but take-up lags · stop if the kill metric trips</span></div>
+      <div class="pilot-tile"><small>Funded by</small><b>Partner NBFC</b><span>Loans sit on the partner's book; Paytm earns the sourcing + collection fee as LSP — no Paytm balance-sheet risk in the pilot</span></div>
+    </div>
+    <div class="pilot-plan">
+      <div><b>Days 1–7 · Switch on</b><p>Pre-approved offers go live in the Paytm for Business app for the 5,000-merchant cohort. Partner NBFC issues the KFS; merchant support script and escalation path are staffed.</p></div>
+      <div><b>Days 8–30 · Draws live</b><p>One-tap draws, settlement-linked deductions and the drop guard run exactly as in the prototype above. Delinquency and take-up are tracked daily, per merchant segment.</p></div>
+      <div><b>Days 31–45 · Measure &amp; decide</b><p>The earliest draws reach 30 days, so the kill metric becomes readable. Day-45 readout against target decides scale, fix or stop — no extension by default.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PANEL Q&A -->
+<section aria-label="Panel questions and answers">
+  <div class="card">
+    <div class="sec-head">
+      <div><h2 style="font-size:19px">Panel Q&amp;A — prepared answers</h2><p>The three topics the panel asks about: market, feasibility, and the first pilot.</p></div>
+    </div>
+    <div class="qa-item"><span class="qa-tag">Market</span><h4>Why this segment first?</h4><p>Soundbox merchants are the one MSME segment whose full cash flow Paytm already sees daily — 1.57 crore of them — and the top 10% most stable are underwritable today with zero new data collection, inside a ₹30 lakh crore credit gap.</p></div>
+    <div class="qa-item"><span class="qa-tag">Feasibility</span><h4>How do you underwrite with no documents?</h4><p>90 days of settlements carry the signal documents only approximate — stability, volatility, growth, repeat-customer share and supplier-cycle regularity — scored live in the underwriting panel above, with every factor and its weight shown to the merchant.</p></div>
+    <div class="qa-item"><span class="qa-tag">First pilot</span><h4>What happens on days 1–45, and what kills it?</h4><p>Offers switch on for 5,000 Mumbai / Thane Soundbox merchants in week 1, draws and settlement-linked repayments run through day 30, and the day-45 readout is one number: 30-day delinquency above 4% stops new draws.</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h3>Sources &amp; notes</h3>
+  <p>Problem statement: Paytm Build for India AI Hackathon — Mumbai (devSemble), Problem Statement 3 “Credit: grow the book and the segments”, event 20 Dec 2026, Paytm office, Andheri East, Mumbai. Submission structure follows the hackathon's 8 required sections.<br>
+  Judging, per the same page (checked 8 Dec 2026): the panel screens submissions against a scoring framework, but no weights, marks or rubric are published anywhere on the page or in the pitch form. What is published — and what this page is ordered to — is the pitch-round format (detailed case study + functional prototype; a deck alone is not enough and mock screens do not count), panel questions on market, feasibility and the first pilot, the case-study topics (customer and problem with evidence; market and capture estimate; why Paytm; regulatory and partner route; business case; key risks; pilot plan with metrics and target), and the ground rules: AI as a core feature (remove the AI and the product stops working), size of prize, right to win, regulatory realism, and a 30–60 day pilot with one prove-or-kill metric. The judge walkthrough on this page follows that published case-study order for its first seven steps (customer, market, why Paytm, regulatory, business case, key risks, pilot); Product + AI core and the live demo come after, as the functional prototype that follows the case study — they are not part of the published case-study topic order.<br>
+  MSME credit gap ~₹30 lakh crore / ~24% of demand and formal-credit access (3.6 crore of 8.7 crore registered MSMEs): SIDBI MSME credit-gap study, May 2025, as cited in the build brief. Paytm merchant figures (~4.5 crore active merchants, 1.57 crore device merchants, ₹7.1 lakh crore merchant GMV Q1 FY27, ~₹4,500 crore quarterly merchant disbursal, repeat borrowers &gt;50%): Paytm / One 97 Communications disclosures as cited in the build brief. Regulatory framing: RBI Digital Lending Guidelines and LSP / FLDG norms.<br>
+  All merchant personas, settlement series, scores, triggers, limits and ledger entries on this page are <strong>simulated demo data — no real money, no real lending</strong>. Interest in the demo is simulated day-by-day at the stated APR on the outstanding balance.</p>
+  <p>Team Void — Aman Rane · Harsh Gosavi</p>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var INR = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
+var NUM = new Intl.NumberFormat('en-IN',{maximumFractionDigits:0});
+function inr(n){ return INR.format(Math.round(n)); }
+function $(id){ return document.getElementById(id); }
+
+/* ---------- Seeded RNG so every persona is stable ---------- */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+/* ---------- Personas ---------- */
+var PERSONAS = [
+  {
+    id:'kirana', initials:'RG', av:'av1', name:'Ramesh Gupta', shop:'Gupta Kirana & General Store', area:'Dombivli East',
+    base:8400, weekendBoost:1.28, noise:0.16, growth:0.0009, seed:1103, apr:0.18, limitFactor:21.5, maxDrawShare:1,
+    factors:[
+      {label:'Settlement stability', score:88, weight:30, note:'Settlements on 86 of last 90 days'},
+      {label:'Growth trend', score:74, weight:20, note:'Settlements up ~8% over 90 days'},
+      {label:'Repeat-customer share', score:81, weight:20, note:'~62% of QR payments from repeat customers'},
+      {label:'Days active', score:96, weight:15, note:'Trading almost every day — strong signal'},
+      {label:'Supplier-cycle regularity', score:70, weight:15, note:'Weekly distributor payments, mostly on time'}
+    ],
+    triggers:[
+      {icon:'🧾', title:'Supplier invoice due tomorrow — ₹18,000', body:'Distributor invoice pattern detected: a ~₹18,000 payment leaves this account every Tuesday. Tomorrow\'s balance projection falls short after today\'s stock purchase.', conf:92, offer:18000, offerNote:'Covers the invoice in full'},
+      {icon:'📦', title:'Stock-out risk in 4 days — staples & dairy', body:'Weekend settlement velocity is 28% above weekday average and rising into the month-end. At the current sales pace, fast-moving stock runs out before the next distributor round.', conf:84, offer:25000, offerNote:'Pre-festival stock top-up'},
+      {icon:'🏠', title:'Rent day in 6 days — balance projected low', body:'Shop rent of ₹12,000 is due on the 15th. Projected balance on that morning is ~₹6,400 after supplier payments. A small draw now avoids an overdraft scramble.', conf:78, offer:12000, offerNote:'Bridge to rent day'}
+    ]
+  },
+  {
+    id:'electronics', initials:'SK', av:'av2', name:'Sana Khan', shop:'Khan Electronics & Mobiles', area:'Andheri West',
+    base:22000, weekendBoost:1.42, noise:0.24, growth:0.0016, seed:2207, apr:0.165, limitFactor:20.5, maxDrawShare:1,
+    factors:[
+      {label:'Settlement stability', score:79, weight:30, note:'High ticket size — fewer, larger settlements'},
+      {label:'Growth trend', score:88, weight:20, note:'Settlements up ~15% over 90 days'},
+      {label:'Repeat-customer share', score:64, weight:20, note:'~41% repeat — accessories & recharge drive returns'},
+      {label:'Days active', score:91, weight:15, note:'Open 82 of last 90 days'},
+      {label:'Supplier-cycle regularity', score:83, weight:15, note:'Fortnightly brand-distributor cycle, very regular'}
+    ],
+    triggers:[
+      {icon:'🎉', title:'Festival demand spike predicted — next 12 days', body:'Last year this shop\'s settlements rose 46% in the festival fortnight. Handset and accessory stock bought now sells at full margin; stock bought late sells at a discount rush.', conf:89, offer:120000, offerNote:'Festival stock line'},
+      {icon:'🧾', title:'Supplier invoice due in 2 days — ₹64,500', body:'Brand distributor invoice detected in the payment cycle. Current projected balance covers ~70% of it — a shortfall would pause the next handset allotment.', conf:94, offer:45000, offerNote:'Covers the shortfall'},
+      {icon:'📉', title:'Low wallet balance before rent & salaries', body:'Month-end outgoings (rent + 2 staff) total ~₹58,000 in 5 days. Projected balance is ~₹31,000. A bridge draw keeps salaries on time without touching stock money.', conf:81, offer:30000, offerNote:'Month-end bridge'}
+    ]
+  },
+  {
+    id:'pharmacy', initials:'DP', av:'av3', name:'Deepak Patil', shop:'Patil Medical & Surgical', area:'Thane West',
+    base:14500, weekendBoost:0.88, noise:0.13, growth:0.0006, seed:3301, apr:0.1725, limitFactor:19.5, maxDrawShare:1,
+    factors:[
+      {label:'Settlement stability', score:93, weight:30, note:'Most stable pattern of the three — daily-needs trade'},
+      {label:'Growth trend', score:68, weight:20, note:'Steady ~5% growth over 90 days'},
+      {label:'Repeat-customer share', score:90, weight:20, note:'~74% repeat — chronic-care refills every month'},
+      {label:'Days active', score:99, weight:15, note:'Open 89 of 90 days, incl. Sundays'},
+      {label:'Supplier-cycle regularity', score:86, weight:15, note:'Twice-weekly pharma distributor cycle, regular'}
+    ],
+    triggers:[
+      {icon:'💊', title:'Refill-cycle stock-out risk in 3 days', body:'Monthly chronic-care refills cluster in the next 5 days. At current stock burn, 6 high-frequency medicines run out before the distributor\'s next round — each stock-out loses a repeat customer.', conf:91, offer:35000, offerNote:'Refill stock cover'},
+      {icon:'🧾', title:'Supplier invoice due tomorrow — ₹28,750', body:'Pharma distributor invoice in the twice-weekly cycle lands tomorrow. Projected balance covers it, but leaves under ₹4,000 buffer for the week.', conf:88, offer:20000, offerNote:'Buffer top-up'},
+      {icon:'🌧', title:'Monsoon demand spike predicted — 7 days', body:'Seasonal pattern: settlements for seasonal-medicine categories rise ~30% in heavy-rain weeks. Stocking now captures the spike instead of turning customers away.', conf:76, offer:40000, offerNote:'Seasonal stock line'}
+    ]
+  }
+];
+
+/* ---------- Settlement generation (90 days) ---------- */
+function normBase(p){
+  // Divide out the expected weekend/weekday mix and growth drift so the
+  // realised 90-day average lands on the persona's target (spec) average.
+  var meanDayFactor = (0.92 + 4*1.0 + 2*p.weekendBoost)/7;
+  var meanGrowth = 1 + p.growth*44.5;
+  return p.base/(meanDayFactor*meanGrowth);
+}
+function genSeries(p){
+  var rnd = mulberry32(p.seed), out=[], i, d, dow, f, v, raw = normBase(p);
+  for(i=0;i<90;i++){
+    d = new Date(); d.setDate(d.getDate()-(89-i));
+    dow = d.getDay();
+    f = (dow===0||dow===6) ? p.weekendBoost : 1.0;
+    if(dow===1) f = 0.92;
+    v = raw * f * (1 + p.growth*i) * (1 + (rnd()-0.5)*2*p.noise);
+    out.push({date:d, amount:Math.max(800, Math.round(v/10)*10), weekend:(dow===0||dow===6)});
+  }
+  return out;
+}
+function futureSettlement(p, dayOffset){
+  // deterministic future day based on weekday + slow-day pattern
+  var d = new Date(); d.setDate(d.getDate()+dayOffset);
+  var dow = d.getDay();
+  var f = (dow===0||dow===6) ? p.weekendBoost : 1.0;
+  if(dow===1) f = 0.92;
+  var rnd = mulberry32(p.seed*7 + dayOffset*131);
+  var v = normBase(p) * f * (1+(rnd()-0.5)*2*p.noise);
+  var slow = ((dayOffset % 11)===4); // periodic disruption day (rain / closure / low footfall)
+  if(slow) v = v*0.48;
+  return {date:d, amount:Math.max(500, Math.round(v/10)*10), slow:slow};
+}
+
+/* ---------- State per persona ---------- */
+var state = {};
+PERSONAS.forEach(function(p){
+  var series = genSeries(p);
+  var total = series.reduce(function(s,x){return s+x.amount;},0);
+  var avg = total/series.length;
+  var mean = avg;
+  var variance = series.reduce(function(s,x){return s+Math.pow(x.amount-mean,2);},0)/series.length;
+  var cv = Math.sqrt(variance)/mean;
+  var wScore = 0; p.factors.forEach(function(f){ wScore += f.score*f.weight/100; });
+  var limit = Math.round(avg * p.limitFactor / 5000)*5000;
+  state[p.id] = {
+    persona:p, series:series, avg:avg, total:total, cv:cv,
+    best: series.reduce(function(a,b){return b.amount>a.amount?b:a;}, series[0]),
+    activeDays: series.filter(function(x){return x.amount>1200;}).length,
+    stability: Math.round(wScore), limit:limit,
+    maxDraw: Math.round(limit*p.maxDrawShare/1000)*1000,
+    outstanding:0, repaidTotal:0, interestPaid:0,
+    ledger:[], simDay:0, guardHits:0, draws:0
+  };
+});
+var currentId = 'kirana';
+var selectedTriggerAmount = null;
+var aiOn = true;
+
+function cur(){ return state[currentId]; }
+
+/* ---------- Repayment simulation (day-by-day, interest on balance) ---------- */
+function simulate(principal, apr, avgDaily, rate){
+  var daily = avgDaily*rate, bal = principal, interest = 0, days = 0;
+  if(principal<=0) return {daily:0, days:0, interest:0, schedule:[]};
+  var schedule = [];
+  while(bal > 0.5 && days < 730){
+    days++;
+    var di = bal*apr/365;
+    interest += di;
+    var ded = Math.min(daily, bal+di);
+    bal = bal + di - ded;
+    if(days<=21 || days%7===0 || bal<=0.5){
+      schedule.push({day:days, settle:avgDaily, ded:ded, interest:di, bal:Math.max(0,bal)});
+    }
+    if(daily <= di && days>5) break; // never amortises
+  }
+  return {daily:daily, days:days, interest:interest, schedule:schedule};
+}
+
+/* ---------- Rendering ---------- */
+function renderSwitcher(){
+  var html='';
+  PERSONAS.forEach(function(p){
+    var s = state[p.id];
+    html += '<button class="merchant'+(p.id===currentId?' active':'')+'" data-id="'+p.id+'" role="tab" aria-selected="'+(p.id===currentId)+'">'
+      + '<span class="avatar '+p.av+'">'+p.initials+'</span>'
+      + '<span class="m-name">'+p.shop+'</span>'
+      + '<span class="m-meta">'+p.name+' · '+p.area+'</span>'
+      + '<span class="m-avg">'+inr(s.avg)+' / day avg · Limit '+inr(s.limit)+'</span></button>';
+  });
+  $('switcher').innerHTML = html;
+  var btns = $('switcher').querySelectorAll('.merchant');
+  for(var i=0;i<btns.length;i++){ btns[i].addEventListener('click', function(){ switchPersona(this.getAttribute('data-id')); }); }
+}
+
+function drawChart(){
+  var s = cur(), cv = $('chart'), ctx = cv.getContext('2d');
+  var dpr = window.devicePixelRatio||1;
+  var W = cv.clientWidth, H = cv.clientHeight;
+  if(cv.width !== Math.round(W*dpr)){ cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); }
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var data = s.series, max = 0, i;
+  for(i=0;i<data.length;i++) if(data[i].amount>max) max=data[i].amount;
+  max = max*1.12;
+  var padL=8, padR=8, padT=10, padB=20, cw=W-padL-padR, ch=H-padT-padB;
+  function X(idx){ return padL + cw*(idx/(data.length-1)); }
+  function Y(v){ return padT + ch*(1 - v/max); }
+  // gridlines
+  ctx.strokeStyle = dark ? 'rgba(255,255,255,.10)' : 'rgba(7,38,84,.10)'; ctx.lineWidth=1;
+  ctx.fillStyle = dark ? '#9db1c9' : '#5b6b82'; ctx.font='10px Manrope, sans-serif';
+  for(var g=0; g<=3; g++){
+    var gv = max*g/3, gy = Y(gv);
+    ctx.beginPath(); ctx.moveTo(padL,gy); ctx.lineTo(W-padR,gy); ctx.stroke();
+    ctx.fillText('₹'+NUM.format(Math.round(gv/1000))+'k', padL, gy-3);
+  }
+  // weekend dots background
+  for(i=0;i<data.length;i++){ if(data[i].weekend){ ctx.fillStyle = dark?'rgba(0,191,166,.13)':'rgba(0,191,166,.12)'; ctx.fillRect(X(i)-cw/data.length/2, padT, cw/data.length, ch); } }
+  // area + line
+  ctx.beginPath();
+  for(i=0;i<data.length;i++){ var x=X(i), y=Y(data[i].amount); if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+  ctx.strokeStyle='#00b9f1'; ctx.lineWidth=1.8; ctx.stroke();
+  ctx.lineTo(X(data.length-1), padT+ch); ctx.lineTo(X(0), padT+ch); ctx.closePath();
+  ctx.fillStyle = dark?'rgba(0,185,241,.14)':'rgba(0,185,241,.12)'; ctx.fill();
+  // 7-day average
+  ctx.beginPath();
+  for(i=0;i<data.length;i++){
+    var from=Math.max(0,i-6), sum=0, cnt=0;
+    for(var j=from;j<=i;j++){ sum+=data[j].amount; cnt++; }
+    var ax=X(i), ay=Y(sum/cnt);
+    if(i===0) ctx.moveTo(ax,ay); else ctx.lineTo(ax,ay);
+  }
+  ctx.strokeStyle = dark ? '#7fb2e8' : '#002e6e'; ctx.lineWidth=2.2; ctx.stroke();
+  // x labels
+  ctx.fillStyle = dark ? '#9db1c9' : '#5b6b82';
+  ctx.fillText('90 days ago', padL, H-5);
+  var mid='45 days ago'; ctx.fillText(mid, W/2 - ctx.measureText(mid).width/2, H-5);
+  ctx.fillText('Today', W-padR-28, H-5);
+}
+
+function renderUnderwriting(){
+  var s = cur(), p = s.persona;
+  $('stAvg').textContent = inr(s.avg);
+  $('stTotal').textContent = inr(s.total);
+  $('stBest').textContent = inr(s.best.amount);
+  $('stBestDay').textContent = s.best.date.toLocaleDateString('en-IN',{weekday:'short', day:'numeric', month:'short'});
+  $('stActive').textContent = s.activeDays + ' / 90';
+  $('chartSub').textContent = p.shop + ' · ' + p.area + ' — daily QR / UPI settlements';
+  if(!aiOn){
+    $('scoreNum').textContent = '—';
+    $('scoreRing').style.background = 'var(--line)';
+    $('uwVol').textContent = '—';
+    $('uwGrowth').textContent = '—';
+    $('uwDecision').textContent = 'No offer — documents required';
+    $('uwDecision').style.color = 'var(--red)';
+    $('uwLimit').textContent = '—';
+    $('uwApr').textContent = '—';
+    $('uwMaxDraw').textContent = '—';
+    $('factors').innerHTML = '<p class="note" style="margin-top:10px">AI is off, so there is no stability score and no pre-approved limit — the settlement data above sits unused. '+p.shop+' falls back to a document-based loan application: ITR, GST returns and six months of bank statements, verified manually over days. That is exactly the paperwork this merchant segment does not keep — which is why the product stops working without the AI.</p>';
+    return;
+  }
+  $('uwDecision').style.color = 'var(--green)';
+  $('scoreNum').textContent = s.stability;
+  var pct = s.stability;
+  $('scoreRing').style.background = 'conic-gradient(#00bfa6 '+pct+'%, var(--line) '+pct+'%)';
+  $('uwVol').textContent = (s.cv*100).toFixed(1)+'%';
+  var growthPct = ((p.growth*90)*100).toFixed(0);
+  $('uwGrowth').textContent = '+'+growthPct+'%';
+  $('uwDecision').textContent = s.stability>=80 ? 'Pre-approved ✓' : 'Pre-approved ✓';
+  $('uwLimit').textContent = inr(s.limit);
+  $('uwApr').textContent = (p.apr*100).toFixed(2)+'% p.a.';
+  $('uwMaxDraw').textContent = inr(s.maxDraw);
+  var fh='';
+  p.factors.forEach(function(f){
+    fh += '<div class="factor"><div class="factor-head"><span>'+f.label+' <span style="color:var(--muted);font-weight:600">— '+f.note+'</span></span><span>'+f.score+'/100 · '+f.weight+'% weight</span></div><div class="bar"><i style="width:'+f.score+'%"></i></div></div>';
+  });
+  $('factors').innerHTML = fh;
+}
+
+function renderTriggers(){
+  var s = cur(), p = s.persona, html='';
+  if(!aiOn){
+    $('triggers').innerHTML = '<p class="empty" style="padding:6px 0 2px">AI is off — no moments of need are detected and no pre-approved offers are raised. The supplier invoice, the stock-out and the rent day still happen; the merchant just hears about credit only after filing a manual application with documents. Switch AI back on in the underwriting card (walkthrough step 8) to restore live trigger detection.</p>';
+    return;
+  }
+  p.triggers.forEach(function(t, idx){
+    html += '<div class="trigger"><div class="t-icon" aria-hidden="true">'+t.icon+'</div><div class="trigger-body">'
+      + '<h3>'+t.title+'</h3><p>'+t.body+'</p>'
+      + '<span class="conf">AI confidence '+t.conf+'%</span>'
+      + '<div class="offer"><div><b>Pre-approved: '+inr(t.offer)+'</b><small>'+t.offerNote+' · repays at ~'+inr(s.avg*0.10)+'/day (10% of settlements) · APR '+(p.apr*100).toFixed(2)+'% · no documents</small></div>'
+      + '<button class="btn primary small" data-trigger="'+idx+'">Use this offer</button></div>'
+      + '</div></div>';
+  });
+  $('triggers').innerHTML = html;
+  var btns = $('triggers').querySelectorAll('[data-trigger]');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click', function(){
+      var t = cur().persona.triggers[parseInt(this.getAttribute('data-trigger'),10)];
+      selectedTriggerAmount = t.offer;
+      setDrawAmount(t.offer);
+      document.getElementById('drawAmount').scrollIntoView({behavior:'smooth', block:'center'});
+      showAlert('good', 'Offer loaded: '+inr(t.offer)+' from “'+t.title+'”. Review the repayment simulation, then accept.');
+    });
+  }
+}
+
+function renderBalances(){
+  var s = cur();
+  $('balAvailable').textContent = inr(Math.max(0, s.limit - s.outstanding));
+  $('balOutstanding').textContent = inr(s.outstanding);
+  $('balRepaid').textContent = inr(s.repaidTotal);
+}
+
+function renderLedger(){
+  var s = cur();
+  if(!s.ledger.length){ $('ledgerBody').innerHTML=''; $('ledgerEmpty').style.display='block'; return; }
+  $('ledgerEmpty').style.display='none';
+  var html='';
+  s.ledger.slice().reverse().forEach(function(e){
+    var pill = e.type==='draw' ? '<span class="pill draw">DRAW</span>' : (e.type==='guard' ? '<span class="pill guard">GUARD</span>' : '<span class="pill repay">REPAY</span>');
+    html += '<tr><td>'+pill+'</td><td>'+e.detail+'</td><td class="num">'+(e.amount? inr(e.amount):'—')+'</td><td class="num">'+inr(e.outstandingAfter)+'</td></tr>';
+  });
+  $('ledgerBody').innerHTML = html;
+}
+
+function renderSchedule(){
+  var s = cur();
+  if(s.outstanding<=0){ $('scheduleBody').innerHTML=''; $('scheduleEmpty').style.display='block'; return; }
+  var rate = parseFloat($('repayRate').value);
+  var sim = simulate(s.outstanding, s.persona.apr, s.avg, rate);
+  $('scheduleEmpty').style.display='none';
+  var html='';
+  sim.schedule.slice(0,21).forEach(function(r){
+    html += '<tr><td>Day '+r.day+'</td><td>'+inr(r.settle)+' (avg)</td><td class="num">'+inr(r.ded)+'</td><td class="num">'+inr(r.interest)+'</td><td class="num">'+inr(r.bal)+'</td></tr>';
+  });
+  if(sim.days>21) html += '<tr><td colspan="5" style="color:var(--muted)">… full tenure ≈ '+sim.days+' days at this rate · total interest ≈ '+inr(sim.interest)+'</td></tr>';
+  $('scheduleBody').innerHTML = html;
+}
+
+function updateSim(){
+  var s = cur();
+  var amt = parseFloat($('drawAmount').value)||0;
+  var rate = parseFloat($('repayRate').value);
+  var sim = simulate(amt, s.persona.apr, s.avg, rate);
+  $('simDaily').textContent = amt>0 ? inr(sim.daily) : '—';
+  $('simDays').textContent = amt>0 ? sim.days+' days' : '—';
+  $('simInterest').textContent = amt>0 ? inr(sim.interest) : '—';
+  $('simExplain').textContent = amt>0
+    ? 'On an average day '+inr(s.avg)+' settles to '+s.persona.shop+'. Deducting '+(rate*100).toFixed(0)+'% ('+inr(sim.daily)+') repays '+inr(amt)+' plus '+inr(sim.interest)+' interest in about '+sim.days+' days. Bad days deduct less, good days deduct more — the % stays fixed, never the amount.'
+    : 'Enter an amount to see the live repayment simulation.';
+  var avail = s.limit - s.outstanding;
+  var btn = $('acceptBtn');
+  if(!aiOn){ btn.disabled=true; btn.textContent='Draw unavailable — AI underwriting is off (walkthrough step 8)'; }
+  else if(amt<=0){ btn.disabled=true; btn.textContent='Enter an amount to draw'; }
+  else if(amt>avail){ btn.disabled=true; btn.textContent='Amount exceeds available limit ('+inr(avail)+')'; }
+  else { btn.disabled=false; btn.textContent='Accept draw of '+inr(amt)+' — credit my Paytm account'; }
+  $('drawSlider').max = Math.max(1000, avail);
+}
+
+function setDrawAmount(v){
+  var s = cur();
+  var cap = Math.min(s.limit - s.outstanding, s.draws===0 ? Math.max(s.maxDraw, Math.min(v, s.limit - s.outstanding)) : s.limit - s.outstanding);
+  // Trigger offers can be used even if above first-draw cap only when they are within limit: allow offer amount by treating it as the draw (cap check in updateSim handles messaging)
+  $('drawAmount').value = Math.round(v);
+  $('drawSlider').value = Math.round(v);
+  updateSim();
+  highlightChips();
+}
+
+function highlightChips(){
+  var v = parseFloat($('drawAmount').value)||0;
+  var chips = $('quickChips').querySelectorAll('.chip-btn');
+  for(var i=0;i<chips.length;i++){
+    chips[i].classList.toggle('active', parseFloat(chips[i].getAttribute('data-amt'))===v);
+  }
+}
+
+function renderQuickChips(){
+  var s = cur(), p = s.persona;
+  var amounts = [];
+  p.triggers.forEach(function(t){ if(amounts.indexOf(t.offer)===-1) amounts.push(t.offer); });
+  amounts.push(10000, 50000);
+  amounts = amounts.filter(function(a){ return a <= s.limit; }).sort(function(a,b){return a-b;});
+  var html='';
+  amounts.forEach(function(a){ html += '<button class="chip-btn" data-amt="'+a+'">'+inr(a)+'</button>'; });
+  $('quickChips').innerHTML = html;
+  var chips = $('quickChips').querySelectorAll('.chip-btn');
+  for(var i=0;i<chips.length;i++){ chips[i].addEventListener('click', function(){ selectedTriggerAmount=null; setDrawAmount(parseFloat(this.getAttribute('data-amt'))); }); }
+}
+
+function showAlert(kind, msg){
+  var a = $('drawAlert');
+  a.className = 'alert show '+kind;
+  a.textContent = msg;
+}
+
+function renderSimLog(){
+  var s = cur();
+  $('simDayLabel').textContent = s.simDay===0
+    ? 'Simulation day 0 of the credit line. Press advance to run a week of settlements.'
+    : 'Simulated through day '+s.simDay+' of the credit line · '+s.guardHits+' guard pause(s) so far · '+inr(s.repaidTotal)+' repaid in total.';
+  $('guardBanner').classList.toggle('show', s.guardHits>0);
+  var logs = s.ledger.filter(function(e){ return e.type==='repay'||e.type==='guard'; });
+  if(!logs.length){ $('simLog').innerHTML=''; $('simEmpty').style.display='block'; return; }
+  $('simEmpty').style.display='none';
+  var html='';
+  logs.slice(-14).reverse().forEach(function(e){ html += '<li>'+e.detail+(e.amount? ' — <span class="mono">'+inr(e.amount)+'</span> deducted' : '')+'</li>'; });
+  $('simLog').innerHTML = html;
+}
+
+function renderAll(){
+  renderSwitcher(); renderUnderwriting(); drawChart(); renderTriggers(); renderQuickChips(); renderBalances(); renderLedger(); renderSchedule(); renderSimLog(); updateSim();
+}
+
+function switchPersona(id){
+  currentId = id; selectedTriggerAmount = null;
+  var s = cur();
+  var def = s.persona.triggers[0].offer;
+  renderAll();
+  $('drawAmount').value = def; $('drawSlider').value = def;
+  $('drawAlert').className='alert';
+  updateSim(); highlightChips();
+}
+
+/* ---------- Actions ---------- */
+$('acceptBtn').addEventListener('click', function(){
+  var s = cur();
+  if(!aiOn){ showAlert('bad','AI underwriting is off — no score, no limit, no draw. Switch AI back on in the underwriting card (walkthrough step 8).'); return; }
+  var amt = parseFloat($('drawAmount').value)||0;
+  var rate = parseFloat($('repayRate').value);
+  if(amt<=0) return;
+  // Allow trigger offers above first-draw cap (they are pre-approved offers); enforce hard limit only
+  if(amt > s.limit - s.outstanding){ showAlert('bad','Draw exceeds your available limit of '+inr(s.limit - s.outstanding)+'. Lower the amount.'); return; }
+  s.outstanding += amt; s.draws += 1;
+  s.ledger.push({type:'draw', detail:'Draw #'+s.draws+' credited to Paytm account · '+(rate*100).toFixed(0)+'% auto-repay · APR '+(s.persona.apr*100).toFixed(2)+'%', amount:amt, outstandingAfter:s.outstanding});
+  var sim = simulate(amt, s.persona.apr, s.avg, rate);
+  showAlert('good','✓ '+inr(amt)+' credited (simulated). Auto-repay is on: ~'+inr(sim.daily)+'/day from settlements, ~'+sim.days+' days, ~'+inr(sim.interest)+' total interest. Use “Advance 7 days” to watch it repay.');
+  renderBalances(); renderLedger(); renderSchedule(); renderSimLog(); updateSim(); highlightChips();
+});
+
+$('advanceBtn').addEventListener('click', function(){
+  var s = cur(), p = s.persona;
+  var rate = parseFloat($('repayRate').value);
+  var newEntries = [];
+  for(var k=1;k<=7;k++){
+    s.simDay += 1;
+    var fs = futureSettlement(p, s.simDay);
+    var label = fs.date.toLocaleDateString('en-IN',{weekday:'short', day:'numeric', month:'short'});
+    if(s.outstanding > 0){
+      var dropPct = (1 - fs.amount/s.avg)*100;
+      if(fs.amount < s.avg*0.6){
+        s.guardHits += 1;
+        var ge = {type:'guard', detail:'Day '+s.simDay+' ('+label+'): settlement '+inr(fs.amount)+' is '+dropPct.toFixed(0)+'% below average — guard paused deduction', amount:0, outstandingAfter:s.outstanding};
+        s.ledger.push(ge); newEntries.push(ge);
+      } else {
+        var interestToday = s.outstanding * p.apr/365;
+        var ded = Math.min(fs.amount*rate, s.outstanding + interestToday);
+        var principalPart = ded - interestToday;
+        s.outstanding = Math.max(0, s.outstanding - principalPart);
+        s.repaidTotal += ded; s.interestPaid += interestToday;
+        var re = {type:'repay', detail:'Day '+s.simDay+' ('+label+'): settlement '+inr(fs.amount)+' received', amount:ded, outstandingAfter:s.outstanding};
+        s.ledger.push(re); newEntries.push(re);
+      }
+    } else {
+      var ne = {type:'repay', detail:'Day '+s.simDay+' ('+label+'): settlement '+inr(fs.amount)+' received — no outstanding balance', amount:0, outstandingAfter:0};
+      // only log settlement days when nothing drawn, keep it light: skip pushing to ledger, show in log via temp
+      newEntries.push(ne);
+    }
+  }
+  renderBalances(); renderLedger(); renderSchedule(); renderSimLog();
+  if(s.outstanding<=0 && s.draws>0){
+    showAlert('good','🎉 Credit line fully repaid in simulation. Total repaid '+inr(s.repaidTotal)+' including '+inr(s.interestPaid)+' interest. The full limit is available to redraw.');
+  }
+});
+
+$('drawAmount').addEventListener('input', function(){ $('drawSlider').value = this.value; selectedTriggerAmount=null; updateSim(); highlightChips(); });
+$('drawSlider').addEventListener('input', function(){ $('drawAmount').value = this.value; selectedTriggerAmount=null; updateSim(); highlightChips(); });
+$('repayRate').addEventListener('change', function(){ updateSim(); renderSchedule(); });
+
+var resizeT;
+window.addEventListener('resize', function(){ clearTimeout(resizeT); resizeT=setTimeout(drawChart,120); });
+if(window.matchMedia){ var mq = window.matchMedia('(prefers-color-scheme: dark)'); if(mq.addEventListener) mq.addEventListener('change', drawChart); }
+
+/* ---------- Remove-the-AI toggle ---------- */
+function setAI(on){
+  aiOn = on;
+  $('aiSwitch').setAttribute('aria-checked', on ? 'true' : 'false');
+  $('aiStateLabel').textContent = on ? 'ON' : 'OFF';
+  $('aiStateNote').textContent = on
+    ? 'Underwriting, trigger detection and the settlement-drop guard are running. Switch AI off to run the remove-the-AI test live.'
+    : 'AI off: no stability score, no pre-approved limit, no trigger detection, no draw. The merchant is back to a document-based application — the product has lost its main value.';
+  renderUnderwriting(); renderTriggers(); updateSim();
+}
+$('aiSwitch').addEventListener('click', function(){ setAI(!aiOn); });
+
+/* ---------- Judge walkthrough ---------- */
+var WALK = [
+  {label:'1 · Customer + evidence', target:'cs-customer', caption:'Step 1 of 9 — Customer and problem, with evidence: ₹30 lakh crore MSME credit gap, ~24% of demand unmet (SIDBI, May 2025); only 3.6 crore of 8.7 crore registered MSMEs have ever accessed formal credit.'},
+  {label:'2 · Market + capture', target:'cs-market', caption:'Step 2 of 9 — Market and capture estimate: 4.5 crore active Paytm merchants, 1.57 crore device merchants, ₹7.1 lakh crore merchant GMV in Q1 FY27. Capture starts with the top 10% most stable Soundbox merchants.'},
+  {label:'3 · Why Paytm', target:'cs-whypaytm', caption:'Step 3 of 9 — Why Paytm — the right to win: live settlement data no standalone lender has, Soundbox and in-app distribution to 4.5 crore merchants, and a collection rail inside Paytm\u2019s own settlement flow.'},
+  {label:'4 · Regulatory + partner route', target:'cs-regulatory', caption:'Step 4 of 9 — Regulatory and partner route: Paytm is LSP / distributor, not the lender; partner NBFCs (Aditya Birla Finance, Piramal Capital route) lend under RBI LSP / Digital Lending norms. No new licence needed.'},
+  {label:'5 · Business case', target:'cs-business', caption:'Step 5 of 9 — Business case: sourcing + collection fee on every loan, the partner NBFC funds the book, and repeat borrowers already account for >50% of merchant disbursals on a ~₹4,500 crore / quarter baseline.'},
+  {label:'6 · Key risks', target:'cs-risks', caption:'Step 6 of 9 — Key risks, each with its mitigation: settlement drop → auto-pause guard; over-lending → volatility-capped dynamic limit; partner concentration → 2+ NBFCs; fraud → device + settlement-history checks; regulatory change → FLDG cap and LSP compliance.'},
+  {label:'7 · Pilot + kill metric', target:'cs-pilot', caption:'Step 7 of 9 — Pilot plan, with its metrics and target: the smallest test — 45 days, 5,000 Soundbox merchants in Mumbai / Thane. One kill metric — 30-day delinquency: target < 2.5%, kill if > 4%. Secondary: offer take-up ≥ 8%.'},
+  {label:'8 · Product + AI core', target:'ai-core', caption:'Step 8 of 9 — Product + AI core, the functional prototype that follows the case study. Run the remove-the-AI test here: switch AI off and the score, limit, triggers and draw all stop; switch it back on to restore the product.'},
+  {label:'9 · Live demo', target:'live-demo', caption:'Step 9 of 9 — Live demo, the rest of the functional prototype: switch merchant → a trigger fires with a pre-approved offer → one-tap draw → Advance 7 days and watch settlements repay it, guard included.'}
+];
+var walkIndex = -1;
+function renderWalk(){
+  var html = '';
+  WALK.forEach(function(w, i){ html += '<button class="wstep'+(i===walkIndex?' active':'')+'" data-step="'+i+'">'+w.label+'</button>'; });
+  $('walkSteps').innerHTML = html;
+  var btns = $('walkSteps').querySelectorAll('.wstep');
+  for(var i=0;i<btns.length;i++){ btns[i].addEventListener('click', function(){ goStep(parseInt(this.getAttribute('data-step'),10)); }); }
+  $('walkCaption').textContent = walkIndex >= 0 ? WALK[walkIndex].caption : 'Click a step — or press Next — to walk the panel through steps 1–7 in the page\u2019s published case-study order, then steps 8–9: the functional prototype (Product + AI core, then the live demo).';
+  $('walkPrev').disabled = walkIndex <= 0;
+  $('walkNext').disabled = walkIndex >= WALK.length - 1;
+  $('walkNext').textContent = walkIndex === WALK.length - 2 ? 'Finale: live demo →' : 'Next step →';
+}
+function goStep(i){
+  walkIndex = i;
+  renderWalk();
+  var el = document.getElementById(WALK[i].target);
+  if(el){
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+  }
+}
+$('walkPrev').addEventListener('click', function(){ if(walkIndex > 0) goStep(walkIndex - 1); });
+$('walkNext').addEventListener('click', function(){ if(walkIndex < WALK.length - 1) goStep(walkIndex + 1); });
+
+/* ---------- Init ---------- */
+(function init(){
+  renderWalk();
+  renderAll();
+  var s = cur();
+  $('drawAmount').value = s.persona.triggers[0].offer;
+  $('drawSlider').value = s.persona.triggers[0].offer;
+  updateSim(); highlightChips();
+  drawChart();
+})();
+})();
+</script>
+</body>
+</html>
