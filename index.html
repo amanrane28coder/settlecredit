@@ -461,7 +461,6 @@ footer{padding-bottom:64px}
 .p-item.band,.paper-band{width:100vw;margin-left:calc(50% - 50vw);
   padding-inline:max(var(--gutter),calc(50vw - 560px));padding-block:80px}
 section{margin-top:112px}
-#cs-pilot{margin-top:112px!important}
 
 /* Nav — baseline-aligned, 44px targets */
 .nav-inner{gap:32px}
@@ -705,7 +704,6 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
 }
 @media(max-width:700px){
   section{margin-top:72px}
-  #cs-pilot{margin-top:72px!important}
   .nav-inner{gap:8px}
   .nav .wordmark{font-size:18px}
   .nav-links a{padding:0 8px;font-size:14px}
@@ -790,7 +788,7 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
     <a class="wordmark" href="#top">Tide<span>way</span></a>
     <div class="nav-links">
       <a href="#live-demo">Demo</a>
-      <a href="#pitch">Pitch</a>
+      <a href="#cs-customer">Pitch</a>
       <a class="hide-sm" href="#cs-pilot">Pilot</a>
       <a class="hide-sm" href="#qa">Q&amp;A</a>
       <a class="nav-cta" href="#live-demo">Try the demo</a>
@@ -806,7 +804,7 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
         <p class="lede">A pre-approved revolving credit line for Paytm merchants, underwritten by AI on live QR / UPI settlements — no ITR, no GST papers. It surfaces on its own at the moment of need, and repays automatically from each day's settlements.</p>
         <div class="hero-ctas">
           <a class="btn primary" href="#live-demo">Try the live demo</a>
-          <a class="btn ghost" href="#pitch">Read the pitch</a>
+          <a class="btn ghost" href="#cs-customer">Read the pitch</a>
         </div>
         <div class="hero-sim"><span class="sim-tag"><svg class="ic sm"><use href="#i-alert"/></svg>Simulated demo data — no real money</span></div>
         <div class="hero-stats">
@@ -815,24 +813,24 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
           <div><b>4.5 crore</b><small>Paytm active merchants already showing cash flows daily</small></div>
         </div>
       </div>
-      <aside class="today" aria-label="Today panel — current merchant snapshot">
+      <aside class="today" aria-label="Product preview — merchant snapshot">
         <div class="today-head">
           <div>
             <span class="eyebrow">Today · 8 Dec 2026</span>
-            <div class="today-shop" id="heroShop">Gupta Kirana &amp; General Store</div>
-            <div class="today-meta" id="heroArea">Ramesh Gupta · Dombivli East</div>
+            <div class="today-shop">Gupta Kirana &amp; General Store</div>
+            <div class="today-meta">Ramesh Gupta · Dombivli East</div>
           </div>
           <svg class="ic lg" style="color:#D98B6A"><use href="#i-store"/></svg>
         </div>
-        <div class="today-limit"><small>Pre-approved limit</small><span id="heroLimit">—</span></div>
+        <div class="today-limit"><small>Pre-approved limit</small><span>₹1,80,000</span></div>
         <div class="today-rows">
           <div class="today-row">
             <svg class="ic"><use href="#i-chart"/></svg>
-            <div><b>Stability score <span class="mono" id="heroScore">—</span></b><span>Scored on 90 days of settlements alone — no documents asked.</span></div>
+            <div><b>Stability score <span class="mono">82 / 100</span></b><span>Scored on 90 days of settlements alone — no documents asked.</span></div>
           </div>
           <div class="today-row">
             <svg class="ic"><use href="#i-receipt"/></svg>
-            <div><b id="heroTriggerTitle">Next trigger</b><span>Pre-approved offer ready: <b class="mono" id="heroTriggerOffer" style="display:inline;font-size:12.5px">—</b> · one tap, no application.</span></div>
+            <div><b>Supplier invoice due tomorrow — ₹18,000</b><span>Pre-approved offer ready: <b class="mono" style="display:inline;font-size:12.5px">₹18,000</b> · one tap, no application.</span></div>
           </div>
         </div>
         <a href="#live-demo">Open the live demo <svg class="ic sm"><use href="#i-arrow"/></svg></a>
@@ -860,180 +858,12 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
   </div>
 </div>
 
-<!-- 1. MERCHANT SWITCHER -->
-<section aria-label="Merchant switcher" id="live-demo">
-  <div class="sec-head">
-    <div><span class="eyebrow">Live demo · 01</span><h2>Pick a merchant</h2><p>Three personas. Switching recomputes the chart, underwriting, triggers and credit line.</p></div>
-  </div>
-  <div class="switcher" id="switcher" role="tablist"></div>
-</section>
-
-<!-- 2. CHART + UNDERWRITING -->
-<section aria-label="Settlements and underwriting">
-  <div class="grid2">
-    <div class="card">
-      <div class="sec-head">
-        <div><span class="eyebrow">Settlements</span><h2>90-day settlement history</h2><p id="chartSub">Daily QR / UPI settlements settled to the merchant's account</p></div>
-      </div>
-      <canvas id="chart" aria-label="90 day settlement chart"></canvas>
-      <div class="legend"><span><i class="dot" style="background:#C87555"></i>Daily settlement</span><span><i class="dot" style="background:#191919"></i>7-day average</span><span><i class="dot" style="background:#E8B49A"></i>Weekend</span></div>
-      <div class="stat-row">
-        <div class="stat"><small>Avg daily settlement</small><b id="stAvg">—</b><span>last 90 days</span></div>
-        <div class="stat"><small>90-day total</small><b id="stTotal">—</b><span>via Paytm QR / Soundbox</span></div>
-        <div class="stat"><small>Best day</small><b id="stBest">—</b><span id="stBestDay">—</span></div>
-        <div class="stat"><small>Active days</small><b id="stActive">—</b><span>of last 90 days</span></div>
-      </div>
-      <p class="note" style="margin:14px 0 0">Weekly seasonality is visible in every persona — weekend peaks for retail, weekday peaks for the pharmacy's clinic-hours trade. The AI model reads this pattern instead of asking for documents the merchant doesn't have.</p>
-    </div>
-
-    <div class="card uw" id="ai-core">
-      <div class="sec-head"><div><span class="eyebrow">AI underwriting</span><h2>Scored on settlements alone</h2><p>No ITR / GST — behaviour only</p></div></div>
-      <div class="ai-toggle">
-        <button class="switch" id="aiSwitch" role="switch" aria-checked="true" aria-label="Toggle AI underwriting, triggers and guard"></button>
-        <div style="flex:1;min-width:180px"><b style="font-size:14px">AI core: <span id="aiStateLabel">ON</span></b><div class="note" id="aiStateNote">Underwriting, trigger detection and the settlement-drop guard are running. Switch AI off to run the remove-the-AI test live.</div></div>
-      </div>
-      <div class="score-wrap">
-        <div class="score-ring" id="scoreRing"><div class="score-num"><b id="scoreNum">—</b><small>/ 100 STABILITY</small></div></div>
-        <div style="flex:1;min-width:0">
-          <div class="kv"><span>Volatility (CV)</span><b class="mono" id="uwVol">—</b></div>
-          <div class="kv"><span>Growth trend (90d)</span><b class="mono" id="uwGrowth">—</b></div>
-          <div class="kv"><span>Decision</span><b id="uwDecision">—</b></div>
-        </div>
-      </div>
-      <div style="margin-top:8px">
-        <div class="kv"><span>Approved credit limit</span><b class="mono" id="uwLimit" style="font-size:17px">—</b></div>
-        <div class="kv"><span>APR (partner NBFC)</span><b class="mono" id="uwApr">—</b></div>
-        <div class="kv"><span>Max single draw</span><b class="mono" id="uwMaxDraw">—</b></div>
-        <div class="kv"><span>Auto-repay rate</span><b>5% – 15% of daily settlements</b></div>
-      </div>
-      <h3>Why this limit? — factor explainability</h3>
-      <p class="note" style="margin:0 0 4px">Every factor, its score and its weight in the model. Shown to the merchant in plain language — no black box.</p>
-      <div id="factors"></div>
-    </div>
-  </div>
-</section>
-
-<!-- 3. TRIGGER RAIL -->
-<section aria-label="Trigger feed">
-  <div class="sec-head">
-    <div><span class="eyebrow">Live demo · 02</span><h2>Moments of need — detected by AI</h2><p>Tideway doesn't wait for an application. It watches settlements, stock and payment patterns and raises a pre-approved offer when a need is predicted.</p></div>
-  </div>
-  <div class="trigger-rail" id="triggers"></div>
-</section>
-
-<!-- 4. DRAW FLOW -->
-<section aria-label="Draw flow">
-  <div class="card">
-    <div class="sec-head">
-      <div><span class="eyebrow">Live demo · 03</span><h2>Draw in one tap</h2><p>Pick an amount, see exactly how it repays from future settlements, then accept. Balances, ledger and schedule update instantly.</p></div>
-    </div>
-
-    <div class="balance-grid">
-      <div><small>Available to draw</small><b id="balAvailable">—</b></div>
-      <div><small>Outstanding (drawn)</small><b id="balOutstanding">—</b></div>
-      <div><small>Total repaid so far</small><b id="balRepaid">—</b></div>
-    </div>
-
-    <div class="grid2b">
-      <div>
-        <label class="flabel" for="drawAmount">Draw amount (₹)</label>
-        <div class="amount-row">
-          <input type="number" id="drawAmount" min="1000" step="500" inputmode="numeric">
-        </div>
-        <input type="range" id="drawSlider" min="1000" step="500" aria-label="Draw amount slider">
-        <div class="chips" id="quickChips"></div>
-
-        <label class="flabel" for="repayRate">Auto-repay rate — share of each day's settlements</label>
-        <select id="repayRate">
-          <option value="0.05">5% of daily settlements — gentlest, longest tenure</option>
-          <option value="0.10" selected>10% of daily settlements — recommended</option>
-          <option value="0.15">15% of daily settlements — fastest, least interest</option>
-        </select>
-        <p class="note" style="margin-top:8px">Deductions pause automatically if a day's settlements fall more than 40% below the merchant's average (see simulator below). No penalty, no bounce charge — the tenure simply extends.</p>
-      </div>
-
-      <div>
-        <div class="sim-box">
-          <h3>Repayment simulation — live</h3>
-          <div class="sim-grid">
-            <div><small>Daily deduction (est.)</small><b id="simDaily">—</b></div>
-            <div><small>Days to repay</small><b id="simDays">—</b></div>
-            <div><small>Total interest</small><b id="simInterest">—</b></div>
-          </div>
-          <p id="simExplain">—</p>
-        </div>
-        <div class="alert" id="drawAlert" role="status"></div>
-        <button class="btn primary" id="acceptBtn" style="width:100%;margin-top:14px;font-size:16px;padding:14px">Accept draw — credit my Paytm account</button>
-        <p class="note" style="margin-top:8px;text-align:center">Loan is disbursed by the partner NBFC / bank. Paytm acts only as loan service provider (LSP). Full KFS + charges shown before acceptance in the live product.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 5. SIMULATOR + LEDGER -->
-<section aria-label="Advance time simulator">
-  <div class="grid2">
-    <div class="card">
-      <div class="sec-head">
-        <div><span class="eyebrow">Simulator</span><h2>Advance 7 days</h2><p>Settlements arrive, auto-deductions run, outstanding falls.</p></div>
-        <button class="btn" id="advanceBtn"><svg class="ic sm"><use href="#i-clock"/></svg>Advance 7 days</button>
-      </div>
-      <div class="guard-banner" id="guardBanner"><svg class="ic"><use href="#i-shield"/></svg><span>Settlement-drop guard triggered — deductions paused on low-settlement days. No penalty; tenure extends.</span></div>
-      <p class="note" id="advanceHint" role="status" style="margin:0 0 8px"></p>
-      <p class="note" id="simDayLabel" style="margin-top:0">Simulation day 0 of the credit line. Press advance to run a week of settlements.</p>
-      <ul class="simlog" id="simLog" style="margin:10px 0 0;padding-left:20px"></ul>
-      <div id="simEmpty" class="empty"><b><svg class="ic sm"><use href="#i-clock"/></svg>Nothing simulated yet</b>Accept a draw above, then press Advance 7 days — each day's settlement and deduction will be logged here.</div>
-    </div>
-
-    <div class="card">
-      <div class="sec-head"><div><span class="eyebrow">Ledger</span><h2>Every event, in order</h2><p>Draws, deductions and guard pauses</p></div></div>
-      <div class="scrollbox">
-        <table>
-          <thead><tr><th>Event</th><th>Detail</th><th class="num">Amount</th><th class="num">Outstanding</th></tr></thead>
-          <tbody id="ledgerBody"></tbody>
-        </table>
-        <div id="ledgerEmpty" class="empty" style="margin-top:10px"><b><svg class="ic sm"><use href="#i-receipt"/></svg>Ledger is empty</b>No activity yet — accept a draw and the first entry appears here.</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card" style="margin-top:14px">
-    <div class="sec-head"><div><span class="eyebrow">Schedule</span><h2>Repayment schedule — next instalments</h2><p>Projected from the merchant's average daily settlement at the chosen repay rate. Actual deductions move with actual settlements.</p></div></div>
-    <div class="scrollbox" style="max-height:260px">
-      <table>
-        <thead><tr><th>Day</th><th>Expected settlement</th><th class="num">Deduction</th><th class="num">Interest part</th><th class="num">Balance after</th></tr></thead>
-        <tbody id="scheduleBody"></tbody>
-      </table>
-      <div id="scheduleEmpty" class="empty" style="margin-top:10px"><b><svg class="ic sm"><use href="#i-chart"/></svg>No schedule yet</b>Accept a draw and the day-by-day repayment schedule is generated here.</div>
-    </div>
-  </div>
-</section>
-
-
-<!-- FEATURES — the three AI jobs -->
-<section aria-label="What the AI does">
-  <div class="sec-head">
-    <div><span class="eyebrow">The AI core</span><h2>Three jobs. No documents.</h2><p>Remove the AI and there is no score, no limit, no product — run that test live in the underwriting panel above.</p></div>
-  </div>
-  <div class="ai-jobs">
-    <div class="ai-job"><span class="j-num">01</span><span class="j-icon"><svg class="ic lg"><use href="#i-chart"/></svg></span>
-      <h3>Underwriting</h3>
-      <p>Stability, volatility, growth, repeat-customer share and supplier-cycle regularity — scored from settlements alone, with every factor and its weight shown to the merchant.</p></div>
-    <div class="ai-job"><span class="j-num">02</span><span class="j-icon"><svg class="ic lg"><use href="#i-clock"/></svg></span>
-      <h3>Timing</h3>
-      <p>Trigger detection — invoice due, stock-out risk, festival spike, rent-day low balance — raises the pre-approved offer at the moment of need, with a confidence score.</p></div>
-    <div class="ai-job"><span class="j-num">03</span><span class="j-icon"><svg class="ic lg"><use href="#i-shield"/></svg></span>
-      <h3>Protection</h3>
-      <p>A settlement-drop guard pauses deductions on bad days instead of bouncing them. No penalty, no bounce charge — the tenure simply extends.</p></div>
-  </div>
-</section>
-
-<!-- 6. PITCH — editorial flow in the published case-study order -->
+<!-- 1–8. CASE STUDY + PRODUCT/AI — editorial flow in walkthrough order -->
 <section aria-label="One page pitch" id="pitch">
   <div class="pitch-head">
     <span class="eyebrow">One-page pitch · Problem Statement 3 · Team Void</span>
     <h2>The case for Tideway</h2>
-    <p class="note" style="max-width:62ch;margin-top:18px">Credit: grow the book and the segments — a case study in the published order, then the working prototype above as proof.</p>
+    <p class="note" style="max-width:62ch;margin-top:18px">Credit: grow the book and the segments — a case study in the published order, then the working prototype at step 9 as proof.</p>
   </div>
 
   <div class="p-item" id="cs-customer">
@@ -1105,7 +935,7 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
     </div>
   </div>
 
-  <div class="p-item">
+  <div class="p-item" id="cs-risks">
     <div class="p-num">6</div>
     <div>
       <h3>Key Risks</h3>
@@ -1116,61 +946,19 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
         <li><strong>Misuse and fraud:</strong> eligibility needs 6+ months of settlement history on the same account and device; repayment is collected at source from settlements.</li>
         <li><strong>Regulatory change:</strong> LSP model under the RBI Digital Lending Guidelines, partner-issued KFS, FLDG inside the RBI cap — a norms change lands on the partner structure, not a Paytm licence.</li>
       </ul>
-      <p style="margin-top:6px">Each risk with its full mitigation is set out in the Key risks section below (walkthrough step 6).</p>
+      <p style="margin-top:6px">Each risk with its full mitigation is set out in the risk register directly below — same step 6.</p>
     </div>
   </div>
 
-  <div class="p-item">
-    <div class="p-num">7</div>
-    <div>
-      <h3>First Pilot</h3>
-      <ul>
-        <li><strong>Who:</strong> 5,000 Soundbox merchants in Mumbai / Thane with 6+ months of settlement history and stability score ≥ 70.</li>
-        <li><strong>Duration:</strong> 45 days (inside the 30–60 day window). Pre-approved lines ₹25,000 – ₹2,00,000, one-tap draw, 10% default repay rate.</li>
-        <li><strong>Prove metric:</strong> 30-day delinquency <strong>&lt; 2.5%</strong> — the one metric that proves or kills the idea (full dashboard below). <strong>Secondary:</strong> offer take-up ≥ 8% of pre-approved merchants.</li>
-      </ul>
-      <div class="kill">Kill / pause metric: stop new draws if 30-day delinquency exceeds 4%, or if take-up is below 8% of pre-approved offers — the first says the underwriting is wrong, the second says the timing / product is wrong.</div>
-    </div>
-  </div>
-
-  <div class="p-item">
-    <div class="p-num">8</div>
-    <div>
-      <h3>The Product and the AI</h3>
-      <p><strong>Product:</strong> a pre-approved revolving line. Draw any amount up to the limit in one tap; repay automatically as 5–15% of daily settlements; redraw repaid principal instantly.</p>
-      <ul>
-        <li><strong>AI job 1 — underwriting:</strong> stability, volatility, growth, repeat-customer share and supplier-cycle regularity scored from settlements alone. Remove the AI and there is no score, no limit, no product.</li>
-        <li><strong>AI job 2 — timing:</strong> trigger detection (invoice due, stock-out risk, festival spike, rent-day low balance) raises the offer <em>at</em> the moment of need, with a confidence score — this answers PS3 bullet 1 directly.</li>
-        <li><strong>AI job 3 — protection:</strong> a settlement-drop guard pauses deductions on bad days instead of bouncing them.</li>
-        <li>Explainability is in-product: every merchant sees each factor and its weight behind their limit.</li>
-      </ul>
-      <p style="margin-top:6px">This is the prototype section that follows the case study — the working version runs live above (walkthrough steps 8–9).</p>
-    </div>
-  </div>
-
-  <div class="p-item">
-    <div class="p-num" aria-hidden="true">—</div>
-    <div>
-      <h3>What You Need</h3>
-      <ul>
-        <li><strong>People:</strong> Team Void — Aman Rane, Harsh Gosavi — plus 1 data scientist and 1 risk reviewer from Paytm's lending team for the pilot.</li>
-        <li><strong>Data access:</strong> anonymised settlement histories for model calibration; Soundbox merchant cohort list for Mumbai / Thane.</li>
-        <li><strong>Partners:</strong> one NBFC partner signed on revolving-line terms (Aditya Birla Finance / Piramal Capital route already exists for term loans).</li>
-        <li><strong>Budget:</strong> prototype runs on existing Paytm infra — pilot cost is partner onboarding, KFS / compliance review, and merchant support, not new platform build.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 7. KEY RISKS — table-like list -->
-<section aria-label="Key risks" id="cs-risks">
+  <!-- 6 (cont). RISK REGISTER -->
+<div aria-label="Key risks register">
   <div class="sec-head">
-    <div><span class="eyebrow">Risk register</span><h2>Key risks — and the control built in</h2><p>Every risk named, with the mitigation already running in this prototype or in the product design.</p></div>
+    <div><span class="eyebrow">Step 6 · Risk register</span><h2>Key risks — and the control built in</h2><p>Every risk named, with the mitigation already running in this prototype or in the product design.</p></div>
   </div>
   <div class="risk-row">
     <div class="risk-idx">R—01</div>
     <div><h4>Settlements drop sharply</h4><p>A bad week — rain, a closure, a local disruption — cuts daily settlements, and a fixed EMI would bounce and damage the merchant.</p></div>
-    <div class="mit"><b>Mitigation — live above:</b> deductions are a % of that day's settlements, never a fixed amount; when a day falls more than 40% below the merchant's average, the guard auto-pauses the deduction with no penalty and the tenure extends. Run Advance 7 days to see it fire.</div>
+    <div class="mit"><b>Mitigation — live in step 9:</b> deductions are a % of that day's settlements, never a fixed amount; when a day falls more than 40% below the merchant's average, the guard auto-pauses the deduction with no penalty and the tenure extends. Run Advance 7 days to see it fire.</div>
   </div>
   <div class="risk-row">
     <div class="risk-idx">R—02</div>
@@ -1192,13 +980,26 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
     <div><h4>Regulatory change</h4><p>RBI tightens digital-lending or FLDG norms mid-pilot.</p></div>
     <div class="mit"><b>Mitigation:</b> Paytm lends nothing itself — LSP model under the RBI Digital Lending Guidelines, partner-issued KFS, disbursal straight to the merchant's bank account, and FLDG, where used, inside the RBI cap. A norms change lands on the partner structure, not on a Paytm lending licence.</div>
   </div>
-</section>
+</div>
 
-<!-- 8. PILOT DASHBOARD — paper band -->
-<section aria-label="Pilot dashboard" id="cs-pilot" style="margin-top:34px">
+  <div class="p-item" id="cs-pilot" style="margin-top:48px">
+    <div class="p-num">7</div>
+    <div>
+      <h3>First Pilot</h3>
+      <ul>
+        <li><strong>Who:</strong> 5,000 Soundbox merchants in Mumbai / Thane with 6+ months of settlement history and stability score ≥ 70.</li>
+        <li><strong>Duration:</strong> 45 days (inside the 30–60 day window). Pre-approved lines ₹25,000 – ₹2,00,000, one-tap draw, 10% default repay rate.</li>
+        <li><strong>Prove metric:</strong> 30-day delinquency <strong>&lt; 2.5%</strong> — the one metric that proves or kills the idea (full dashboard below). <strong>Secondary:</strong> offer take-up ≥ 8% of pre-approved merchants.</li>
+      </ul>
+      <div class="kill">Kill / pause metric: stop new draws if 30-day delinquency exceeds 4%, or if take-up is below 8% of pre-approved offers — the first says the underwriting is wrong, the second says the timing / product is wrong.</div>
+    </div>
+  </div>
+
+  <!-- 7 (cont). PILOT DASHBOARD — paper band -->
+<div aria-label="Pilot dashboard" style="margin-top:32px">
   <div class="paper-band">
     <div class="sec-head">
-      <div><span class="eyebrow">First pilot</span><h2>The smallest test that proves it</h2><p>45 days, one cohort, one metric that proves or kills the idea.</p></div>
+      <div><span class="eyebrow">Step 7 · First pilot dashboard</span><h2>The smallest test that proves it</h2><p>45 days, one cohort, one metric that proves or kills the idea.</p></div>
     </div>
     <div class="pilot-grid">
       <div class="pilot-tile kill-tile"><small>The one kill metric · 30-day delinquency</small><b>Target &lt; 2.5% — kill if &gt; 4%</b><span>If more than 4% of pilot loans are 30+ days past due at the day-45 readout, new draws stop and the underwriting model goes back for recalibration. Under 2.5%, the pilot earns the right to scale.</span></div>
@@ -1210,11 +1011,208 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
     </div>
     <div class="pilot-plan">
       <div><b>Days 1–7 · Switch on</b><p>Pre-approved offers go live in the Paytm for Business app for the 5,000-merchant cohort. Partner NBFC issues the KFS; merchant support script and escalation path are staffed.</p></div>
-      <div><b>Days 8–30 · Draws live</b><p>One-tap draws, settlement-linked deductions and the drop guard run exactly as in the prototype above. Delinquency and take-up are tracked daily, per merchant segment.</p></div>
+      <div><b>Days 8–30 · Draws live</b><p>One-tap draws, settlement-linked deductions and the drop guard run exactly as in the live demo at step 9 below. Delinquency and take-up are tracked daily, per merchant segment.</p></div>
       <div><b>Days 31–45 · Measure &amp; decide</b><p>The earliest draws reach 30 days, so the kill metric becomes readable. Day-45 readout against target decides scale, fix or stop — no extension by default.</p></div>
     </div>
   </div>
+</div>
+
+  <div class="p-item" id="cs-product" style="margin-top:56px">
+    <div class="p-num">8</div>
+    <div>
+      <h3>The Product and the AI</h3>
+      <p><strong>Product:</strong> a pre-approved revolving line. Draw any amount up to the limit in one tap; repay automatically as 5–15% of daily settlements; redraw repaid principal instantly.</p>
+      <ul>
+        <li><strong>AI job 1 — underwriting:</strong> stability, volatility, growth, repeat-customer share and supplier-cycle regularity scored from settlements alone. Remove the AI and there is no score, no limit, no product.</li>
+        <li><strong>AI job 2 — timing:</strong> trigger detection (invoice due, stock-out risk, festival spike, rent-day low balance) raises the offer <em>at</em> the moment of need, with a confidence score — this answers PS3 bullet 1 directly.</li>
+        <li><strong>AI job 3 — protection:</strong> a settlement-drop guard pauses deductions on bad days instead of bouncing them.</li>
+        <li>Explainability is in-product: every merchant sees each factor and its weight behind their limit.</li>
+      </ul>
+      <p style="margin-top:6px">The working version runs live at step 9, directly below — including the Remove-AI toggle in the underwriting panel.</p>
+    </div>
+  </div>
+
+  <!-- 8 (cont). THE THREE AI JOBS -->
+<div aria-label="What the AI does" style="margin-top:8px">
+  <div class="sec-head">
+    <div><span class="eyebrow">Step 8 · The AI core</span><h2>Three jobs. No documents.</h2><p>Remove the AI and there is no score, no limit, no product — run that test live with the Remove-AI toggle in the step 9 demo below.</p></div>
+  </div>
+  <div class="ai-jobs">
+    <div class="ai-job"><span class="j-num">01</span><span class="j-icon"><svg class="ic lg"><use href="#i-chart"/></svg></span>
+      <h3>Underwriting</h3>
+      <p>Stability, volatility, growth, repeat-customer share and supplier-cycle regularity — scored from settlements alone, with every factor and its weight shown to the merchant.</p></div>
+    <div class="ai-job"><span class="j-num">02</span><span class="j-icon"><svg class="ic lg"><use href="#i-clock"/></svg></span>
+      <h3>Timing</h3>
+      <p>Trigger detection — invoice due, stock-out risk, festival spike, rent-day low balance — raises the pre-approved offer at the moment of need, with a confidence score.</p></div>
+    <div class="ai-job"><span class="j-num">03</span><span class="j-icon"><svg class="ic lg"><use href="#i-shield"/></svg></span>
+      <h3>Protection</h3>
+      <p>A settlement-drop guard pauses deductions on bad days instead of bouncing them. No penalty, no bounce charge — the tenure simply extends.</p></div>
+  </div>
+</div>
+
+  <div class="p-item" style="margin-top:48px">
+    <div class="p-num" aria-hidden="true">—</div>
+    <div>
+      <h3>What You Need</h3>
+      <ul>
+        <li><strong>People:</strong> Team Void — Aman Rane, Harsh Gosavi — plus 1 data scientist and 1 risk reviewer from Paytm's lending team for the pilot.</li>
+        <li><strong>Data access:</strong> anonymised settlement histories for model calibration; Soundbox merchant cohort list for Mumbai / Thane.</li>
+        <li><strong>Partners:</strong> one NBFC partner signed on revolving-line terms (Aditya Birla Finance / Piramal Capital route already exists for term loans).</li>
+        <li><strong>Budget:</strong> prototype runs on existing Paytm infra — pilot cost is partner onboarding, KFS / compliance review, and merchant support, not new platform build.</li>
+      </ul>
+    </div>
+  </div>
 </section>
+
+<!-- 9. LIVE DEMO — merchant switcher -->
+<section aria-label="Merchant switcher" id="live-demo">
+  <div class="sec-head">
+    <div><span class="eyebrow">Step 9 · Live demo</span><h2>Pick a merchant</h2><p>Three personas. Switching recomputes the chart, underwriting, triggers and credit line.</p></div>
+  </div>
+  <div class="switcher" id="switcher" role="tablist"></div>
+</section>
+
+<!-- 9 (cont). CHART + UNDERWRITING -->
+<section aria-label="Settlements and underwriting">
+  <div class="grid2">
+    <div class="card">
+      <div class="sec-head">
+        <div><span class="eyebrow">Settlements</span><h2>90-day settlement history</h2><p id="chartSub">Daily QR / UPI settlements settled to the merchant's account</p></div>
+      </div>
+      <canvas id="chart" aria-label="90 day settlement chart"></canvas>
+      <div class="legend"><span><i class="dot" style="background:#C87555"></i>Daily settlement</span><span><i class="dot" style="background:#191919"></i>7-day average</span><span><i class="dot" style="background:#E8B49A"></i>Weekend</span></div>
+      <div class="stat-row">
+        <div class="stat"><small>Avg daily settlement</small><b id="stAvg">—</b><span>last 90 days</span></div>
+        <div class="stat"><small>90-day total</small><b id="stTotal">—</b><span>via Paytm QR / Soundbox</span></div>
+        <div class="stat"><small>Best day</small><b id="stBest">—</b><span id="stBestDay">—</span></div>
+        <div class="stat"><small>Active days</small><b id="stActive">—</b><span>of last 90 days</span></div>
+      </div>
+      <p class="note" style="margin:14px 0 0">Weekly seasonality is visible in every persona — weekend peaks for retail, weekday peaks for the pharmacy's clinic-hours trade. The AI model reads this pattern instead of asking for documents the merchant doesn't have.</p>
+    </div>
+
+    <div class="card uw" id="ai-core">
+      <div class="sec-head"><div><span class="eyebrow">AI underwriting</span><h2>Scored on settlements alone</h2><p>No ITR / GST — behaviour only</p></div></div>
+      <div class="ai-toggle">
+        <button class="switch" id="aiSwitch" role="switch" aria-checked="true" aria-label="Toggle AI underwriting, triggers and guard"></button>
+        <div style="flex:1;min-width:180px"><b style="font-size:14px">AI core: <span id="aiStateLabel">ON</span></b><div class="note" id="aiStateNote">Underwriting, trigger detection and the settlement-drop guard are running. Switch AI off to run the remove-the-AI test live.</div></div>
+      </div>
+      <div class="score-wrap">
+        <div class="score-ring" id="scoreRing"><div class="score-num"><b id="scoreNum">—</b><small>/ 100 STABILITY</small></div></div>
+        <div style="flex:1;min-width:0">
+          <div class="kv"><span>Volatility (CV)</span><b class="mono" id="uwVol">—</b></div>
+          <div class="kv"><span>Growth trend (90d)</span><b class="mono" id="uwGrowth">—</b></div>
+          <div class="kv"><span>Decision</span><b id="uwDecision">—</b></div>
+        </div>
+      </div>
+      <div style="margin-top:8px">
+        <div class="kv"><span>Approved credit limit</span><b class="mono" id="uwLimit" style="font-size:17px">—</b></div>
+        <div class="kv"><span>APR (partner NBFC)</span><b class="mono" id="uwApr">—</b></div>
+        <div class="kv"><span>Max single draw</span><b class="mono" id="uwMaxDraw">—</b></div>
+        <div class="kv"><span>Auto-repay rate</span><b>5% – 15% of daily settlements</b></div>
+      </div>
+      <h3>Why this limit? — factor explainability</h3>
+      <p class="note" style="margin:0 0 4px">Every factor, its score and its weight in the model. Shown to the merchant in plain language — no black box.</p>
+      <div id="factors"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 (cont). TRIGGER RAIL -->
+<section aria-label="Trigger feed">
+  <div class="sec-head">
+    <div><span class="eyebrow">Step 9 · Live demo · Triggers</span><h2>Moments of need — detected by AI</h2><p>Tideway doesn't wait for an application. It watches settlements, stock and payment patterns and raises a pre-approved offer when a need is predicted.</p></div>
+  </div>
+  <div class="trigger-rail" id="triggers"></div>
+</section>
+
+<!-- 9 (cont). DRAW FLOW -->
+<section aria-label="Draw flow">
+  <div class="card">
+    <div class="sec-head">
+      <div><span class="eyebrow">Step 9 · Live demo · Draw</span><h2>Draw in one tap</h2><p>Pick an amount, see exactly how it repays from future settlements, then accept. Balances, ledger and schedule update instantly.</p></div>
+    </div>
+
+    <div class="balance-grid">
+      <div><small>Available to draw</small><b id="balAvailable">—</b></div>
+      <div><small>Outstanding (drawn)</small><b id="balOutstanding">—</b></div>
+      <div><small>Total repaid so far</small><b id="balRepaid">—</b></div>
+    </div>
+
+    <div class="grid2b">
+      <div>
+        <label class="flabel" for="drawAmount">Draw amount (₹)</label>
+        <div class="amount-row">
+          <input type="number" id="drawAmount" min="1000" step="500" inputmode="numeric">
+        </div>
+        <input type="range" id="drawSlider" min="1000" step="500" aria-label="Draw amount slider">
+        <div class="chips" id="quickChips"></div>
+
+        <label class="flabel" for="repayRate">Auto-repay rate — share of each day's settlements</label>
+        <select id="repayRate">
+          <option value="0.05">5% of daily settlements — gentlest, longest tenure</option>
+          <option value="0.10" selected>10% of daily settlements — recommended</option>
+          <option value="0.15">15% of daily settlements — fastest, least interest</option>
+        </select>
+        <p class="note" style="margin-top:8px">Deductions pause automatically if a day's settlements fall more than 40% below the merchant's average (see simulator below). No penalty, no bounce charge — the tenure simply extends.</p>
+      </div>
+
+      <div>
+        <div class="sim-box">
+          <h3>Repayment simulation — live</h3>
+          <div class="sim-grid">
+            <div><small>Daily deduction (est.)</small><b id="simDaily">—</b></div>
+            <div><small>Days to repay</small><b id="simDays">—</b></div>
+            <div><small>Total interest</small><b id="simInterest">—</b></div>
+          </div>
+          <p id="simExplain">—</p>
+        </div>
+        <div class="alert" id="drawAlert" role="status"></div>
+        <button class="btn primary" id="acceptBtn" style="width:100%;margin-top:14px;font-size:16px;padding:14px">Accept draw — credit my Paytm account</button>
+        <p class="note" style="margin-top:8px;text-align:center">Loan is disbursed by the partner NBFC / bank. Paytm acts only as loan service provider (LSP). Full KFS + charges shown before acceptance in the live product.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 (cont). SIMULATOR + LEDGER -->
+<section aria-label="Advance time simulator">
+  <div class="grid2">
+    <div class="card">
+      <div class="sec-head">
+        <div><span class="eyebrow">Step 9 · Simulator</span><h2>Advance 7 days</h2><p>Settlements arrive, auto-deductions run, outstanding falls.</p></div>
+        <button class="btn" id="advanceBtn"><svg class="ic sm"><use href="#i-clock"/></svg>Advance 7 days</button>
+      </div>
+      <div class="guard-banner" id="guardBanner"><svg class="ic"><use href="#i-shield"/></svg><span>Settlement-drop guard triggered — deductions paused on low-settlement days. No penalty; tenure extends.</span></div>
+      <p class="note" id="advanceHint" role="status" style="margin:0 0 8px"></p>
+      <p class="note" id="simDayLabel" style="margin-top:0">Simulation day 0 of the credit line. Press advance to run a week of settlements.</p>
+      <ul class="simlog" id="simLog" style="margin:10px 0 0;padding-left:20px"></ul>
+      <div id="simEmpty" class="empty"><b><svg class="ic sm"><use href="#i-clock"/></svg>Nothing simulated yet</b>Accept a draw above, then press Advance 7 days — each day's settlement and deduction will be logged here.</div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head"><div><span class="eyebrow">Ledger</span><h2>Every event, in order</h2><p>Draws, deductions and guard pauses</p></div></div>
+      <div class="scrollbox">
+        <table>
+          <thead><tr><th>Event</th><th>Detail</th><th class="num">Amount</th><th class="num">Outstanding</th></tr></thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+        <div id="ledgerEmpty" class="empty" style="margin-top:10px"><b><svg class="ic sm"><use href="#i-receipt"/></svg>Ledger is empty</b>No activity yet — accept a draw and the first entry appears here.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="sec-head"><div><span class="eyebrow">Schedule</span><h2>Repayment schedule — next instalments</h2><p>Projected from the merchant's average daily settlement at the chosen repay rate. Actual deductions move with actual settlements.</p></div></div>
+    <div class="scrollbox" style="max-height:260px">
+      <table>
+        <thead><tr><th>Day</th><th>Expected settlement</th><th class="num">Deduction</th><th class="num">Interest part</th><th class="num">Balance after</th></tr></thead>
+        <tbody id="scheduleBody"></tbody>
+      </table>
+      <div id="scheduleEmpty" class="empty" style="margin-top:10px"><b><svg class="ic sm"><use href="#i-chart"/></svg>No schedule yet</b>Accept a draw and the day-by-day repayment schedule is generated here.</div>
+    </div>
+  </div>
+</section>
+
 
 <!-- PANEL Q&A — editorial list -->
 <section aria-label="Panel questions and answers" id="qa">
@@ -1244,7 +1242,7 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
     <div class="footer-col">
       <h4>Explore</h4>
       <a href="#live-demo">Live demo</a>
-      <a href="#pitch">The pitch</a>
+      <a href="#cs-customer">The pitch</a>
       <a href="#cs-pilot">First pilot</a>
       <a href="#qa">Panel Q&amp;A</a>
     </div>
@@ -1257,7 +1255,7 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
   </div>
   <h3>Sources &amp; notes</h3>
   <p>Problem statement: Paytm Build for India AI Hackathon — Mumbai (devSemble), Problem Statement 3 “Credit: grow the book and the segments”, event 20 Dec 2026, Paytm office, Andheri East, Mumbai. Submission structure follows the hackathon's 8 required sections.<br>
-  Judging, per the same page (checked 8 Dec 2026): the panel screens submissions against a scoring framework, but no weights, marks or rubric are published anywhere on the page or in the pitch form. What is published — and what this page is ordered to — is the pitch-round format (detailed case study + functional prototype; a deck alone is not enough and mock screens do not count), panel questions on market, feasibility and the first pilot, the case-study topics (customer and problem with evidence; market and capture estimate; why Paytm; regulatory and partner route; business case; key risks; pilot plan with metrics and target), and the ground rules: AI as a core feature (remove the AI and the product stops working), size of prize, right to win, regulatory realism, and a 30–60 day pilot with one prove-or-kill metric. The judge walkthrough on this page follows that published case-study order for its first seven steps (customer, market, why Paytm, regulatory, business case, key risks, pilot); Product + AI core and the live demo come after, as the functional prototype that follows the case study — they are not part of the published case-study topic order.<br>
+  Judging, per the same page (checked 8 Dec 2026): the panel screens submissions against a scoring framework, but no weights, marks or rubric are published anywhere on the page or in the pitch form. What is published — and what this page is ordered to — is the pitch-round format (detailed case study + functional prototype; a deck alone is not enough and mock screens do not count), panel questions on market, feasibility and the first pilot, the case-study topics (customer and problem with evidence; market and capture estimate; why Paytm; regulatory and partner route; business case; key risks; pilot plan with metrics and target), and the ground rules: AI as a core feature (remove the AI and the product stops working), size of prize, right to win, regulatory realism, and a 30–60 day pilot with one prove-or-kill metric. This page and its judge walkthrough follow that published case-study order for the first seven steps (customer, market, why Paytm, regulatory, business case, key risks, pilot); step 8 is Product + AI core and step 9 the live demo, the functional prototype that follows the case study — they are not part of the published case-study topic order.<br>
   MSME credit gap ~₹30 lakh crore / ~24% of demand and formal-credit access (3.6 crore of 8.7 crore registered MSMEs): SIDBI MSME credit-gap study, May 2025, as cited in the build brief. Paytm merchant figures (~4.5 crore active merchants, 1.57 crore device merchants, ₹7.1 lakh crore merchant GMV Q1 FY27, ~₹4,500 crore quarterly merchant disbursal, repeat borrowers &gt;50%): Paytm / One 97 Communications disclosures as cited in the build brief. Regulatory framing: RBI Digital Lending Guidelines and LSP / FLDG norms.<br>
   All merchant personas, settlement series, scores, triggers, limits and ledger entries on this page are <strong>simulated demo data — no real money, no real lending</strong>. Interest in the demo is simulated day-by-day at the stated APR on the outstanding balance.</p>
   <p>Team Void — Aman Rane · Harsh Gosavi</p>
@@ -1422,24 +1420,6 @@ function renderSwitcher(){
 }
 
 function fadeNum(id){ var el = $(id); if(!el || !el.animate) return; if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; el.animate([{opacity:.25,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:380,easing:'ease-out'}); }
-function renderHeroPanel(){
-  var s = cur(), p = s.persona;
-  $('heroShop').textContent = p.shop;
-  $('heroArea').textContent = p.name + ' · ' + p.area;
-  if(!aiOn){
-    $('heroLimit').textContent = '—';
-    $('heroScore').textContent = '—';
-    $('heroTriggerTitle').textContent = 'AI is off — no trigger detected';
-    $('heroTriggerOffer').textContent = '—';
-    return;
-  }
-  $('heroLimit').textContent = inr(s.limit);
-  $('heroScore').textContent = s.stability + ' / 100';
-  var t = p.triggers[0];
-  $('heroTriggerTitle').textContent = t.title;
-  $('heroTriggerOffer').textContent = inr(t.offer);
-  fadeNum('heroLimit'); fadeNum('heroScore');
-}
 
 var chartAnimId = null;
 function drawChart(){
@@ -1709,7 +1689,7 @@ function renderSimLog(){
 }
 
 function renderAll(){
-  renderSwitcher(); renderUnderwriting(); drawChart(); renderTriggers(); renderQuickChips(); renderBalances(); renderLedger(); renderSchedule(); renderSimLog(); updateSim(); renderHeroPanel();
+  renderSwitcher(); renderUnderwriting(); drawChart(); renderTriggers(); renderQuickChips(); renderBalances(); renderLedger(); renderSchedule(); renderSimLog(); updateSim();
 }
 
 function switchPersona(id){
@@ -1788,7 +1768,7 @@ function setAI(on){
   $('aiStateNote').textContent = on
     ? 'Underwriting, trigger detection and the settlement-drop guard are running. Switch AI off to run the remove-the-AI test live.'
     : 'AI off: no stability score, no pre-approved limit, no trigger detection, no draw. The merchant is back to a document-based application — the product has lost its main value.';
-  renderSwitcher(); renderUnderwriting(); renderTriggers(); renderBalances(); renderSimLog(); updateSim(); renderHeroPanel();
+  renderSwitcher(); renderUnderwriting(); renderTriggers(); renderBalances(); renderSimLog(); updateSim();
 }
 $('aiSwitch').addEventListener('click', function(){ setAI(!aiOn); });
 
@@ -1801,8 +1781,8 @@ var WALK = [
   {label:'5 · Business case', target:'cs-business', caption:'Step 5 of 9 — Business case: sourcing + collection fee on every loan, the partner NBFC funds the book, and repeat borrowers already account for >50% of merchant disbursals on a ~₹4,500 crore / quarter baseline.'},
   {label:'6 · Key risks', target:'cs-risks', caption:'Step 6 of 9 — Key risks, each with its mitigation: settlement drop → auto-pause guard; over-lending → volatility-capped dynamic limit; partner concentration → 2+ NBFCs; fraud → device + settlement-history checks; regulatory change → FLDG cap and LSP compliance.'},
   {label:'7 · Pilot + kill metric', target:'cs-pilot', caption:'Step 7 of 9 — Pilot plan, with its metrics and target: the smallest test — 45 days, 5,000 Soundbox merchants in Mumbai / Thane. One kill metric — 30-day delinquency: target < 2.5%, kill if > 4%. Secondary: offer take-up ≥ 8%.'},
-  {label:'8 · Product + AI core', target:'ai-core', caption:'Step 8 of 9 — Product + AI core, the functional prototype that follows the case study. Run the remove-the-AI test here: switch AI off and the score, limit, triggers and draw all stop; switch it back on to restore the product.'},
-  {label:'9 · Live demo', target:'live-demo', caption:'Step 9 of 9 — Live demo, the rest of the functional prototype: switch merchant → a trigger fires with a pre-approved offer → one-tap draw → Advance 7 days and watch settlements repay it, guard included.'}
+  {label:'8 · Product + AI core', target:'cs-product', caption:'Step 8 of 9 — Product + AI core: underwriting, timing, protection. Remove the AI and there is no score, no limit, no product — the Remove-AI toggle itself is in the underwriting panel at step 9, next.'},
+  {label:'9 · Live demo', target:'live-demo', caption:'Step 9 of 9 — Live demo, the full interactive prototype: switch merchant → a trigger fires with a pre-approved offer → one-tap draw → Advance 7 days and watch settlements repay it, guard included.'}
 ];
 var walkIndex = -1;
 var dockExpandedAtY = 0;
@@ -1853,7 +1833,7 @@ function renderWalk(){
   $('walkSteps').innerHTML = html;
   var btns = $('walkSteps').querySelectorAll('.wstep');
   for(var i=0;i<btns.length;i++){ btns[i].addEventListener('click', function(){ goStep(parseInt(this.getAttribute('data-step'),10)); }); }
-  $('walkCaption').textContent = walkIndex >= 0 ? WALK[walkIndex].caption : 'Steps 1–7 follow the page\u2019s published case-study order; steps 8–9 — Product + AI core, then the live demo — are the functional prototype that follows the case study. Click a step, or press Next.';
+  $('walkCaption').textContent = walkIndex >= 0 ? WALK[walkIndex].caption : 'The page runs in walkthrough order: steps 1–7 are the case study, step 8 is Product + AI, step 9 is the live demo. Click a step, or press Next.';
   $('walkCount').textContent = walkIndex >= 0 ? ('Step ' + (walkIndex+1) + ' of 9') : '9 steps';
   $('walkPrev').disabled = walkIndex <= 0;
   $('walkNext').disabled = walkIndex >= WALK.length - 1;
