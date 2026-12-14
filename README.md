@@ -1,4 +1,4 @@
-# SettleCredit — Paytm Build for India AI Hackathon
+# Tideway — Paytm Build for India AI Hackathon
 
 **Problem Statement 3: Credit — grow the book and the segments**
 
