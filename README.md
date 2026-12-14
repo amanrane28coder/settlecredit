@@ -25,4 +25,6 @@ Pre-approved revolving merchant credit line, underwritten by AI on QR/UPI settle
 
 ## Run it
 
-Open `index.html` in a browser, or view the live demo via GitHub Pages.
+Live demo: https://tideway-credit.vercel.app
+
+Or open `index.html` in any browser — single self-contained file, no build step, no server. One-page pitch: `Tideway-Pitch-PS3.html`.
