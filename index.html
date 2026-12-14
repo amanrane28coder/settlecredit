@@ -763,6 +763,15 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
   .final-cta p{font-size:16px}
   .footer-grid{gap:32px;padding:40px 0 32px}
 }
+
+/* Step headings — eyebrow/H2 word-for-word with walkthrough dock */
+.eyebrow.step-eyebrow{text-transform:none;letter-spacing:.01em;font-size:13.5px;font-weight:600}
+.p-item h2{font-family:var(--serif);font-weight:560;font-size:clamp(30px,3.4vw,36px);letter-spacing:-.015em;line-height:1.15;margin:10px 0 0;color:var(--ink)}
+.p-item.band h2{color:#fff}
+.p-item .p-lede{font-size:17px;line-height:1.6;color:var(--muted);font-weight:500;margin:10px 0 18px;max-width:64ch}
+.p-item.band .p-lede{color:#CFC8BE}
+.p-item.band .step-eyebrow{color:var(--accent-soft)}
+.sec-head .step-lede{font-family:var(--serif);font-size:clamp(22px,2.6vw,27px);font-weight:560;letter-spacing:-.01em;line-height:1.25;color:var(--ink);margin:14px 0 0;max-width:60ch}
 </style>
 </head>
 <body>
@@ -869,7 +878,7 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
   <div class="p-item" id="cs-customer">
     <div class="p-num">1</div>
     <div>
-      <h3>Customer and the Problem</h3>
+      <span class="eyebrow step-eyebrow">Step 1 · Customer + evidence</span><h2>Customer + evidence</h2><p class="p-lede">Customer and the Problem</p>
       <p><strong>Customer:</strong> the small Paytm merchant — kirana, pharmacy, electronics shop — with 6+ months of QR / Soundbox settlements but no ITR, no GST file, and no credit history a bank will read.</p>
       <ul>
         <li>Needs are small, urgent and predictable: a supplier invoice tomorrow, stock before a festival, rent at month-end. Today the options are the distributor's informal credit, a moneylender, or a lost sale.</li>
@@ -884,7 +893,7 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
   <div class="p-item band" id="cs-market">
     <div class="p-num">2</div>
     <div>
-      <h3>Market and Size of Prize</h3>
+      <span class="eyebrow step-eyebrow">Step 2 · Market + capture</span><h2>Market + capture</h2><p class="p-lede">Market and Size of Prize</p>
       <div class="giant">₹30 lakh crore</div>
       <p class="giant-label">MSME credit gap — about 24% of demand unmet (SIDBI, May 2025)</p>
       <ul>
@@ -899,7 +908,7 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
   <div class="p-item" id="cs-whypaytm">
     <div class="p-num">3</div>
     <div>
-      <h3>Why Paytm</h3>
+      <span class="eyebrow step-eyebrow">Step 3 · Why Paytm</span><h2>Why Paytm</h2>
       <ul>
         <li><strong>Data:</strong> live settlement cash flows for crores of merchants — the exact input the underwriting needs, and no standalone lender has it at this scale.</li>
         <li><strong>Distribution:</strong> 4.5 crore merchants already open the Paytm for Business app and hear their Soundbox daily; the offer lives where the money already lands.</li>
@@ -912,7 +921,7 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
   <div class="p-item" id="cs-regulatory">
     <div class="p-num">4</div>
     <div>
-      <h3>Regulatory and Partner Route</h3>
+      <span class="eyebrow step-eyebrow">Step 4 · Regulatory + partner route</span><h2>Regulatory + partner route</h2><p class="p-lede">Regulatory and Partner Route</p>
       <ul>
         <li>Paytm is a <strong>loan service provider / distributor, not the lender</strong>. Loans sit on the books of partner NBFCs / banks (e.g. Aditya Birla Finance, Piramal Capital).</li>
         <li>Built to <strong>RBI LSP and Digital Lending Guidelines (DLG)</strong> norms: partner-issued KFS, direct disbursal to the merchant's bank account, no Paytm balance-sheet lending.</li>
@@ -925,7 +934,7 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
   <div class="p-item" id="cs-business">
     <div class="p-num">5</div>
     <div>
-      <h3>Business Case</h3>
+      <span class="eyebrow step-eyebrow">Step 5 · Business case</span><h2>Business case</h2>
       <ul>
         <li><strong>Revenue:</strong> sourcing + collection fee per loan from the lending partner, on every disbursal — Paytm's existing merchant-lending model, extended to a revolving line.</li>
         <li><strong>Repeat engine:</strong> repeat borrowers already account for <strong>&gt;50% of merchant disbursals</strong> — a revolving line is built for exactly that behaviour, so acquisition cost is paid once and revenue repeats.</li>
@@ -938,7 +947,7 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
   <div class="p-item" id="cs-risks">
     <div class="p-num">6</div>
     <div>
-      <h3>Key Risks</h3>
+      <span class="eyebrow step-eyebrow">Step 6 · Key risks</span><h2>Key risks</h2>
       <ul>
         <li><strong>Settlements drop sharply:</strong> deductions are a % of that day's settlements, and the guard auto-pauses when a day falls more than 40% below the merchant's average — no bounce, no penalty.</li>
         <li><strong>Over-lending to a volatile merchant:</strong> the limit is set by the stability score, with volatility (CV) capping how large a line a swingy pattern can support.</li>
@@ -953,7 +962,7 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
   <!-- 6 (cont). RISK REGISTER -->
 <div aria-label="Key risks register">
   <div class="sec-head">
-    <div><span class="eyebrow">Step 6 · Risk register</span><h2>Key risks — and the control built in</h2><p>Every risk named, with the mitigation already running in this prototype or in the product design.</p></div>
+    <div><span class="eyebrow step-eyebrow">Step 6 · Key risks</span><h2>Key risks</h2><p class="step-lede">Key risks — and the control built in</p><p>Risk register — every risk named, with the mitigation already running in this prototype or in the product design.</p></div>
   </div>
   <div class="risk-row">
     <div class="risk-idx">R—01</div>
@@ -985,7 +994,7 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
   <div class="p-item" id="cs-pilot" style="margin-top:48px">
     <div class="p-num">7</div>
     <div>
-      <h3>First Pilot</h3>
+      <span class="eyebrow step-eyebrow">Step 7 · Pilot + kill metric</span><h2>Pilot + kill metric</h2><p class="p-lede">First Pilot</p>
       <ul>
         <li><strong>Who:</strong> 5,000 Soundbox merchants in Mumbai / Thane with 6+ months of settlement history and stability score ≥ 70.</li>
         <li><strong>Duration:</strong> 45 days (inside the 30–60 day window). Pre-approved lines ₹25,000 – ₹2,00,000, one-tap draw, 10% default repay rate.</li>
@@ -999,7 +1008,7 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
 <div aria-label="Pilot dashboard" style="margin-top:32px">
   <div class="paper-band">
     <div class="sec-head">
-      <div><span class="eyebrow">Step 7 · First pilot dashboard</span><h2>The smallest test that proves it</h2><p>45 days, one cohort, one metric that proves or kills the idea.</p></div>
+      <div><span class="eyebrow step-eyebrow">Step 7 · Pilot + kill metric</span><h2>Pilot + kill metric</h2><p class="step-lede">The smallest test that proves it</p><p>First pilot dashboard — 45 days, one cohort, one metric that proves or kills the idea.</p></div>
     </div>
     <div class="pilot-grid">
       <div class="pilot-tile kill-tile"><small>The one kill metric · 30-day delinquency</small><b>Target &lt; 2.5% — kill if &gt; 4%</b><span>If more than 4% of pilot loans are 30+ days past due at the day-45 readout, new draws stop and the underwriting model goes back for recalibration. Under 2.5%, the pilot earns the right to scale.</span></div>
@@ -1020,7 +1029,7 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
   <div class="p-item" id="cs-product" style="margin-top:56px">
     <div class="p-num">8</div>
     <div>
-      <h3>The Product and the AI</h3>
+      <span class="eyebrow step-eyebrow">Step 8 · Product + AI core</span><h2>Product + AI core</h2><p class="p-lede">The Product and the AI</p>
       <p><strong>Product:</strong> a pre-approved revolving line. Draw any amount up to the limit in one tap; repay automatically as 5–15% of daily settlements; redraw repaid principal instantly.</p>
       <ul>
         <li><strong>AI job 1 — underwriting:</strong> stability, volatility, growth, repeat-customer share and supplier-cycle regularity scored from settlements alone. Remove the AI and there is no score, no limit, no product.</li>
@@ -1035,7 +1044,7 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
   <!-- 8 (cont). THE THREE AI JOBS -->
 <div aria-label="What the AI does" style="margin-top:8px">
   <div class="sec-head">
-    <div><span class="eyebrow">Step 8 · The AI core</span><h2>Three jobs. No documents.</h2><p>Remove the AI and there is no score, no limit, no product — run that test live with the Remove-AI toggle in the step 9 demo below.</p></div>
+    <div><span class="eyebrow step-eyebrow">Step 8 · Product + AI core</span><h2>Product + AI core</h2><p class="step-lede">Three jobs. No documents.</p><p>The AI core — remove the AI and there is no score, no limit, no product. Run that test live with the Remove-AI toggle in the step 9 demo below.</p></div>
   </div>
   <div class="ai-jobs">
     <div class="ai-job"><span class="j-num">01</span><span class="j-icon"><svg class="ic lg"><use href="#i-chart"/></svg></span>
@@ -1067,7 +1076,7 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
 <!-- 9. LIVE DEMO — merchant switcher -->
 <section aria-label="Merchant switcher" id="live-demo">
   <div class="sec-head">
-    <div><span class="eyebrow">Step 9 · Live demo</span><h2>Pick a merchant</h2><p>Three personas. Switching recomputes the chart, underwriting, triggers and credit line.</p></div>
+    <div><span class="eyebrow step-eyebrow">Step 9 · Live demo</span><h2>Live demo</h2><p class="step-lede">Pick a merchant</p><p>Three personas. Switching recomputes the chart, underwriting, triggers and credit line.</p></div>
   </div>
   <div class="switcher" id="switcher" role="tablist"></div>
 </section>
@@ -1179,7 +1188,7 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
   <div class="grid2">
     <div class="card">
       <div class="sec-head">
-        <div><span class="eyebrow">Step 9 · Simulator</span><h2>Advance 7 days</h2><p>Settlements arrive, auto-deductions run, outstanding falls.</p></div>
+        <div><span class="eyebrow">Step 9 · Live demo · Simulator</span><h2>Advance 7 days</h2><p>Settlements arrive, auto-deductions run, outstanding falls.</p></div>
         <button class="btn" id="advanceBtn"><svg class="ic sm"><use href="#i-clock"/></svg>Advance 7 days</button>
       </div>
       <div class="guard-banner" id="guardBanner"><svg class="ic"><use href="#i-shield"/></svg><span>Settlement-drop guard triggered — deductions paused on low-settlement days. No penalty; tenure extends.</span></div>
@@ -1521,7 +1530,7 @@ function renderUnderwriting(){
 function renderTriggers(){
   var s = cur(), p = s.persona, html='';
   if(!aiOn){
-    $('triggers').innerHTML = '<p class="empty" style="border:none;padding:4px">AI is off — no moments of need are detected and no pre-approved offers are raised. The supplier invoice, the stock-out and the rent day still happen; the merchant just hears about credit only after filing a manual application with documents. Switch AI back on in the underwriting panel (walkthrough step 8) to restore live trigger detection.</p>';
+    $('triggers').innerHTML = '<p class="empty" style="border:none;padding:4px">AI is off — no moments of need are detected and no pre-approved offers are raised. The supplier invoice, the stock-out and the rent day still happen; the merchant just hears about credit only after filing a manual application with documents. Switch AI back on in the underwriting panel (walkthrough step 9) to restore live trigger detection.</p>';
     return;
   }
   p.triggers.forEach(function(t, idx){
@@ -1608,9 +1617,9 @@ function updateSim(){
     $('simDaily').textContent = '—';
     $('simDays').textContent = '—';
     $('simInterest').textContent = '—';
-    $('simExplain').textContent = 'AI is off — no underwriting, so there is no pre-approved limit and no repayment simulation to show. Switch AI back on in the underwriting panel (walkthrough step 8) to restore the draw flow.';
+    $('simExplain').textContent = 'AI is off — no underwriting, so there is no pre-approved limit and no repayment simulation to show. Switch AI back on in the underwriting panel (walkthrough step 9) to restore the draw flow.';
     $('acceptBtn').disabled = true;
-    $('acceptBtn').textContent = 'Draw unavailable — AI underwriting is off (walkthrough step 8)';
+    $('acceptBtn').textContent = 'Draw unavailable — AI underwriting is off (walkthrough step 9)';
     $('drawAmount').disabled = true;
     $('drawSlider').disabled = true;
     $('repayRate').disabled = true;
@@ -1633,7 +1642,7 @@ function updateSim(){
     : 'Enter an amount to see the live repayment simulation.';
   var avail = s.limit - s.outstanding;
   var btn = $('acceptBtn');
-  if(!aiOn){ btn.disabled=true; btn.textContent='Draw unavailable — AI underwriting is off (walkthrough step 8)'; }
+  if(!aiOn){ btn.disabled=true; btn.textContent='Draw unavailable — AI underwriting is off (walkthrough step 9)'; }
   else if(amt<=0){ btn.disabled=true; btn.textContent='Enter an amount to draw'; }
   else if(amt>avail){ btn.disabled=true; btn.textContent='Amount exceeds available limit ('+inr(avail)+')'; }
   else { btn.disabled=false; btn.textContent='Accept draw of '+inr(amt)+' — credit my Paytm account'; }
@@ -1705,7 +1714,7 @@ function switchPersona(id){
 /* ---------- Actions ---------- */
 $('acceptBtn').addEventListener('click', function(){
   var s = cur();
-  if(!aiOn){ showAlert('bad','AI underwriting is off — no score, no limit, no draw. Switch AI back on in the underwriting panel (walkthrough step 8).'); return; }
+  if(!aiOn){ showAlert('bad','AI underwriting is off — no score, no limit, no draw. Switch AI back on in the underwriting panel (walkthrough step 9).'); return; }
   var amt = parseFloat($('drawAmount').value)||0;
   var rate = parseFloat($('repayRate').value);
   if(amt<=0) return;
@@ -1774,13 +1783,13 @@ $('aiSwitch').addEventListener('click', function(){ setAI(!aiOn); });
 
 /* ---------- Judge walkthrough dock ---------- */
 var WALK = [
-  {label:'1 · Customer + evidence', target:'cs-customer', caption:'Step 1 of 9 — Customer and problem, with evidence: ₹30 lakh crore MSME credit gap, ~24% of demand unmet (SIDBI, May 2025); only 3.6 crore of 8.7 crore registered MSMEs have ever accessed formal credit.'},
-  {label:'2 · Market + capture', target:'cs-market', caption:'Step 2 of 9 — Market and capture estimate: 4.5 crore active Paytm merchants, 1.57 crore device merchants, ₹7.1 lakh crore merchant GMV in Q1 FY27. Capture starts with the top 10% most stable Soundbox merchants.'},
+  {label:'1 · Customer + evidence', target:'cs-customer', caption:'Step 1 of 9 — Customer + evidence: the small Paytm merchant with 6+ months of QR / Soundbox settlements but no ITR, GST file or credit history; small, urgent, predictable needs; only 3.6 crore of 8.7 crore registered MSMEs have ever accessed formal credit.'},
+  {label:'2 · Market + capture', target:'cs-market', caption:'Step 2 of 9 — Market + capture: ₹30 lakh crore MSME credit gap, about 24% of demand unmet (SIDBI, May 2025); 4.5 crore active Paytm merchants, 1.57 crore device merchants, ₹7.1 lakh crore merchant GMV in Q1 FY27. Capture starts with the top 10% most stable Soundbox merchants.'},
   {label:'3 · Why Paytm', target:'cs-whypaytm', caption:'Step 3 of 9 — Why Paytm — the right to win: live settlement data no standalone lender has, Soundbox and in-app distribution to 4.5 crore merchants, and a collection rail inside Paytm\u2019s own settlement flow.'},
-  {label:'4 · Regulatory + partner route', target:'cs-regulatory', caption:'Step 4 of 9 — Regulatory and partner route: Paytm is LSP / distributor, not the lender; partner NBFCs (Aditya Birla Finance, Piramal Capital route) lend under RBI LSP / Digital Lending norms. No new licence needed.'},
-  {label:'5 · Business case', target:'cs-business', caption:'Step 5 of 9 — Business case: sourcing + collection fee on every loan, the partner NBFC funds the book, and repeat borrowers already account for >50% of merchant disbursals on a ~₹4,500 crore / quarter baseline.'},
+  {label:'4 · Regulatory + partner route', target:'cs-regulatory', caption:'Step 4 of 9 — Regulatory + partner route: Paytm is LSP / distributor, not the lender; partner NBFCs (Aditya Birla Finance, Piramal Capital route) lend under RBI LSP / Digital Lending norms. No new licence needed.'},
+  {label:'5 · Business case', target:'cs-business', caption:'Step 5 of 9 — Business case: sourcing + collection fee on every disbursal, repeat borrowers already account for >50% of merchant disbursals so a revolving line repeats revenue, and costs stay low — inference on existing data, in-app distribution, automated collection.'},
   {label:'6 · Key risks', target:'cs-risks', caption:'Step 6 of 9 — Key risks, each with its mitigation: settlement drop → auto-pause guard; over-lending → volatility-capped dynamic limit; partner concentration → 2+ NBFCs; fraud → device + settlement-history checks; regulatory change → FLDG cap and LSP compliance.'},
-  {label:'7 · Pilot + kill metric', target:'cs-pilot', caption:'Step 7 of 9 — Pilot plan, with its metrics and target: the smallest test — 45 days, 5,000 Soundbox merchants in Mumbai / Thane. One kill metric — 30-day delinquency: target < 2.5%, kill if > 4%. Secondary: offer take-up ≥ 8%.'},
+  {label:'7 · Pilot + kill metric', target:'cs-pilot', caption:'Step 7 of 9 — Pilot + kill metric: the smallest test — 45 days, 5,000 Soundbox merchants in Mumbai / Thane. One kill metric — 30-day delinquency: target < 2.5%, kill if > 4%. Secondary: offer take-up ≥ 8%.'},
   {label:'8 · Product + AI core', target:'cs-product', caption:'Step 8 of 9 — Product + AI core: underwriting, timing, protection. Remove the AI and there is no score, no limit, no product — the Remove-AI toggle itself is in the underwriting panel at step 9, next.'},
   {label:'9 · Live demo', target:'live-demo', caption:'Step 9 of 9 — Live demo, the full interactive prototype: switch merchant → a trigger fires with a pre-approved offer → one-tap draw → Advance 7 days and watch settlements repay it, guard included.'}
 ];
