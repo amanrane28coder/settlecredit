@@ -531,8 +531,8 @@ canvas#chart{height:256px}
 .score-ring::after{inset:8px}
 .score-num b{font-size:32px;font-weight:600;letter-spacing:-.02em}
 .score-num small{font-size:11px;letter-spacing:.1em;margin-top:6px}
-.kv{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:baseline;padding:12px 0;font-size:15px;line-height:1.5}
-.kv b{font-weight:600;white-space:nowrap}
+.kv{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);column-gap:16px;align-items:baseline;padding:12px 0;font-size:15px;line-height:1.5}
+.kv b{font-weight:600;white-space:normal;min-width:0;text-align:right;overflow-wrap:break-word}
 .factor{margin-top:20px}
 .factor-head{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:baseline;font-size:14px;line-height:1.5}
 .factor-head .f-title{font-weight:600}
@@ -777,7 +777,7 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
           <a class="btn primary" href="#live-demo">Try the live demo</a>
           <a class="btn ghost" href="#cs-customer">Read the pitch</a>
         </div>
-        <div class="hero-sim"><span class="sim-tag"><svg class="ic sm"><use href="#i-alert"/></svg>Simulated demo data — no real money</span></div>
+        <div class="hero-sim"><span class="sim-tag"><span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;background:currentColor;flex:none"></span>Simulated demo data — no real money</span></div>
         <div class="hero-stats">
           <div><b>₹30 lakh crore</b><small>MSME credit gap — about 24% of demand unmet (SIDBI, May 2025)</small></div>
           <div><b>3.6 crore of 8.7 crore</b><small>registered MSMEs have ever accessed formal credit</small></div>
