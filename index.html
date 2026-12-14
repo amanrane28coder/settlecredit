@@ -74,24 +74,6 @@ td,th{overflow-wrap:anywhere}
 .hero-stats b{display:block;font-size:clamp(32px,4vw,46px);font-weight:700;letter-spacing:-.03em;line-height:1.08;font-variant-numeric:tabular-nums}
 .hero-stats small{display:block;margin:10px auto 0;max-width:30ch;color:var(--muted);font-weight:500;font-size:14px;line-height:1.55}
 
-/* Live merchant panel, presented as the product */
-.today{background:var(--panel);color:#fff;border-radius:32px;
-  padding:clamp(28px,4.5vw,44px);margin:clamp(48px,7vw,72px) auto 0;max-width:880px;text-align:left;
-  box-shadow:0 32px 72px rgba(25,25,25,.22),0 4px 16px rgba(25,25,25,.14)}
-.today-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
-.today .eyebrow{color:#E8B49A}
-.today-shop{font-size:21px;font-weight:650;letter-spacing:-.01em;margin-top:10px;line-height:1.3}
-.today-meta{color:#D8D1C6;font-size:14px;font-weight:500;margin-top:3px}
-.today-limit{font-weight:700;font-size:clamp(44px,6vw,64px);letter-spacing:-.035em;margin-top:30px;line-height:1;font-variant-numeric:tabular-nums}
-.today-limit small{display:block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#C9C0B4;margin-bottom:12px}
-.today-rows{border-top:1px solid rgba(255,255,255,.16);margin-top:30px}
-.today-row{display:flex;gap:14px;align-items:flex-start;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12)}
-.today-row:last-child{border-bottom:none}
-.today-row .ic{color:#D98B6A;margin-top:2px}
-.today-row b{font-size:16px;font-weight:650;display:block;line-height:1.45}
-.today-row span{font-size:14px;color:#D8D1C6;font-weight:500;line-height:1.55;display:block}
-.today a{font-weight:600;font-size:15px;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:7px;margin-top:14px;min-height:44px}
-.today a:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* ---------- Layout ---------- */
 main{max-width:1120px;margin:0 auto;padding:8px 24px 24px}
@@ -337,8 +319,8 @@ footer p:last-child{color:var(--ink);font-weight:650;font-size:15px;margin-top:2
 
 /* ---------- Motion — subtle, scroll-linked where supported ---------- */
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.hero-eyebrow,.hero h1,.hero p.lede,.hero-stats,.today{animation:rise .8s cubic-bezier(.22,.61,.36,1) both}
-.hero h1{animation-delay:.06s}.hero p.lede{animation-delay:.14s}.hero-stats{animation-delay:.22s}.today{animation-delay:.3s}
+.hero-eyebrow,.hero h1,.hero p.lede,.hero-stats{animation:rise .8s cubic-bezier(.22,.61,.36,1) both}
+.hero h1{animation-delay:.06s}.hero p.lede{animation-delay:.14s}.hero-stats{animation-delay:.22s}
 @keyframes riseSoft{from{transform:translateY(16px)}to{transform:none}}
 @supports (animation-timeline: view()){
   main>section>.sec-head,.card,.trigger-rail,.switcher,.p-item,.pullquote,.risk-row,.qa-item,.pitch-head{
@@ -377,7 +359,6 @@ footer p:last-child{color:var(--ink);font-weight:650;font-size:15px;margin-top:2
 .btn{transition:opacity .16s ease,background .16s ease,border-color .16s ease,transform .16s ease}
 .btn:hover{transform:translateY(-1px)}
 .btn:disabled{transform:none}
-.today{border-radius:22px}
 .card,.trigger-rail,.merchant,.pilot-tile{border-radius:18px}
 .merchant{transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
 .merchant:hover{transform:translateY(-2px)}
@@ -389,8 +370,6 @@ section[id],.card[id],.p-item[id]{scroll-margin-top:calc(var(--navH) + var(--doc
 .eyebrow{color:var(--accent-ink)}
 .sec-head h2{letter-spacing:-.035em}
 .hero-stats b{letter-spacing:-.035em}
-.today-limit small{color:#C9C0B4}
-.today .eyebrow{color:var(--accent-soft)}
 .card.uw .eyebrow{color:var(--accent-soft)}
 .p-num{color:var(--accent-ink)}
 .p-item.band .p-num{color:var(--accent-soft)}
@@ -449,7 +428,7 @@ p,li{text-wrap:pretty}
 .eyebrow,.qa-tag{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;line-height:1.5;text-transform:uppercase}
 .note{font-size:14px;line-height:1.65;font-weight:500}
 .ic.sm{width:16px;height:16px}
-.mono,table,.hero-stats b,.today-limit,.stat b,.balance-grid b,.sim-grid b,.kv b,
+.mono,table,.hero-stats b,.stat b,.balance-grid b,.sim-grid b,.kv b,
 .factor-head .f-score,.offer b,.merchant .m-avg,.chip-btn,.conf,.giant,.score-num b,
 .pilot-tile b,.risk-idx,.ai-job .j-num,input[type=number]{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 
@@ -479,34 +458,18 @@ section{margin-top:112px}
 .sim-tag{font-size:12.5px;padding:8px 14px;line-height:1.4}
 
 /* Hero — display type, optically centered */
-.hero-grid{padding-top:96px}
+.hero-grid{padding-top:120px}
 .hero-eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;line-height:1.6;margin:0 0 24px}
 .hero h1{font-size:clamp(48px,6.2vw,84px);font-weight:600;line-height:1.05;letter-spacing:-.028em;margin:0 auto;max-width:11.5ch}
 .hero h1 em{font-weight:500;letter-spacing:-.02em}
 .hero p.lede{margin:24px auto 0;max-width:58ch;font-size:20px;line-height:1.6;letter-spacing:-.01em}
 .hero-ctas{margin-top:32px;gap:12px}
 .hero-sim{margin-top:16px}
-.hero-stats{gap:48px;margin:64px auto 0;max-width:none}
+.hero-stats{gap:48px;margin:72px auto 0;max-width:none;border-top:1px solid var(--line);padding-top:40px}
 .hero-stats b{font-size:clamp(30px,3.2vw,38px);font-weight:600;letter-spacing:-.025em;line-height:1.12;
   min-height:calc(2*1.12em);display:flex;align-items:flex-start;justify-content:center}
 .hero-stats small{margin:12px auto 0;max-width:30ch;font-size:14px;line-height:1.55}
 
-/* Today panel — spans the rail, two aligned columns */
-.today{max-width:none;width:100%;margin:64px auto 0;padding:40px;border-radius:24px;
-  display:grid;grid-template-columns:1.05fr .95fr;column-gap:56px;
-  grid-template-areas:"head rows" "limit rows" "link rows"}
-.today-head{grid-area:head}
-.today .eyebrow{line-height:1.5}
-.today-shop{font-size:20px;font-weight:600;letter-spacing:-.015em;margin-top:12px;line-height:1.35}
-.today-meta{font-size:14px;margin-top:4px;line-height:1.5}
-.today-limit{grid-area:limit;font-size:clamp(48px,5.5vw,64px);font-weight:600;letter-spacing:-.03em;margin-top:40px;line-height:1.05}
-.today-limit small{font-size:12px;font-weight:600;letter-spacing:.12em;line-height:1.5;margin-bottom:12px}
-.today-rows{grid-area:rows;border-top:none;margin-top:0}
-.today-row{padding:20px 0;gap:16px}
-.today-row:first-child{padding-top:4px}
-.today-row b{font-size:16px;font-weight:600;line-height:1.45}
-.today-row span{font-size:14px;line-height:1.6;margin-top:4px}
-.today a{grid-area:link;align-self:end;margin-top:24px;font-size:15px;font-weight:600;line-height:1;min-height:44px}
 
 /* Section heads — eyebrow / title / standfirst on one rhythm */
 .sec-head{align-items:flex-end;gap:24px;margin-bottom:32px;flex-wrap:nowrap}
@@ -531,7 +494,11 @@ section{margin-top:112px}
 .walk-head b{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.4}
 .walk-head .wcount{font-size:12px;letter-spacing:.1em;line-height:1.5}
 .walk-steps{gap:8px;margin-top:16px}
-#walkCaption{margin:16px 0 0!important;font-size:14px;line-height:1.65}
+/* Caption height reserved for the longest step caption so the dock
+   never changes height (and shifts the page) as steps sync on scroll. */
+#walkCaption{margin:16px 0 0!important;font-size:14px;line-height:1.65;min-height:calc(3*1.65em)}
+@media(max-width:900px){#walkCaption{min-height:calc(4*1.65em)}}
+@media(max-width:640px){#walkCaption{min-height:calc(6*1.65em)}}
 
 /* Merchant tabs — equal height, footers on one line */
 .switcher{gap:24px}
@@ -696,9 +663,6 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
 /* Mobile — same rails, same rhythm */
 @media(max-width:900px){
   .trigger-rail{grid-template-columns:1fr}
-  .today{display:block}
-  .today-rows{border-top:1px solid rgba(255,255,255,.16);margin-top:32px}
-  .today-row:first-child{padding-top:20px}
   .trigger h3{min-height:0}
   .offer small{min-height:0}
 }
@@ -708,17 +672,15 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
   .nav .wordmark{font-size:18px}
   .nav-links a{padding:0 8px;font-size:14px}
   .nav-cta{margin-left:8px;padding:0 16px!important}
-  .hero-grid{padding-top:64px}
+  .hero-grid{padding-top:72px}
   .hero-eyebrow{font-size:12px;letter-spacing:.09em;line-height:1.7;max-width:none;text-wrap:balance;margin-bottom:20px}
   .hero h1{font-size:48px;letter-spacing:-.025em;line-height:1.06}
   .hero p.lede{font-size:18px;line-height:1.65;margin-top:20px}
   .hero-ctas{flex-direction:column;align-items:center;gap:12px;margin-top:32px}
   .hero-ctas .btn{width:min(320px,100%)}
-  .hero-stats{grid-template-columns:1fr;gap:32px;margin-top:56px}
+  .hero-stats{grid-template-columns:1fr;gap:32px;margin-top:56px;padding-top:32px}
   .hero-stats b{min-height:0;font-size:34px;justify-content:center}
   .hero-stats small{margin-top:8px}
-  .today{margin-top:56px;padding:24px}
-  .today-limit{font-size:48px;margin-top:32px}
   .walk{margin-top:48px;padding:16px}
   .walk-nav .btn{font-size:13px;padding:0 8px}
   .sec-head{margin-bottom:24px;flex-wrap:wrap}
@@ -822,28 +784,6 @@ footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:3
           <div><b>4.5 crore</b><small>Paytm active merchants already showing cash flows daily</small></div>
         </div>
       </div>
-      <aside class="today" aria-label="Product preview — merchant snapshot">
-        <div class="today-head">
-          <div>
-            <span class="eyebrow">Today · 8 Dec 2026</span>
-            <div class="today-shop">Gupta Kirana &amp; General Store</div>
-            <div class="today-meta">Ramesh Gupta · Dombivli East</div>
-          </div>
-          <svg class="ic lg" style="color:#D98B6A"><use href="#i-store"/></svg>
-        </div>
-        <div class="today-limit"><small>Pre-approved limit</small><span>₹1,80,000</span></div>
-        <div class="today-rows">
-          <div class="today-row">
-            <svg class="ic"><use href="#i-chart"/></svg>
-            <div><b>Stability score <span class="mono">82 / 100</span></b><span>Scored on 90 days of settlements alone — no documents asked.</span></div>
-          </div>
-          <div class="today-row">
-            <svg class="ic"><use href="#i-receipt"/></svg>
-            <div><b>Supplier invoice due tomorrow — ₹18,000</b><span>Pre-approved offer ready: <b class="mono" style="display:inline;font-size:12.5px">₹18,000</b> · one tap, no application.</span></div>
-          </div>
-        </div>
-        <a href="#live-demo">Open the live demo <svg class="ic sm"><use href="#i-arrow"/></svg></a>
-      </aside>
     </div>
   </div>
 </header>
@@ -1795,7 +1735,27 @@ var WALK = [
 ];
 var walkIndex = -1;
 var dockExpandedAtY = 0;
-var dockProgrammaticUntil = 0;
+var dockProgrammatic = false;
+var dockProgrammaticTimer = null;
+function holdDockProgrammatic(ms){
+  dockProgrammatic = true;
+  if(dockProgrammaticTimer) window.clearTimeout(dockProgrammaticTimer);
+  dockProgrammaticTimer = window.setTimeout(function(){ dockProgrammatic = false; dockProgrammaticTimer = null; }, ms);
+}
+function clearDockProgrammatic(){
+  dockProgrammatic = false;
+  if(dockProgrammaticTimer){ window.clearTimeout(dockProgrammaticTimer); dockProgrammaticTimer = null; }
+}
+/* Scroll-spy state. spySuppressing: a Prev/Next/step/anchor scroll is
+   animating — the dock already shows the destination step and must not
+   flicker through the steps it passes. spyHoldIndex: after landing from
+   an expanded dock the heading sits deep below the spy line; hold that
+   step until the reader scrolls back up past where they landed. */
+var spySuppressing = false;
+var spyScrollToken = 0;
+var spyHoldIndex = -1;
+var spyHoldReleaseTop = 0;
+var spyCheckTimer = null;
 function syncDock(){
   var d = $('walkDock');
   if(d) document.documentElement.style.setProperty('--dockH', d.offsetHeight + 'px');
@@ -1813,7 +1773,7 @@ function setDockCollapsed(collapsed){
      position when stuck so the reader's place does not jump. */
   var delta = d.offsetHeight - beforeH;
   if(stuck && delta !== 0){
-    dockProgrammaticUntil = Date.now() + 400;
+    holdDockProgrammatic(150);
     var prevBehavior = document.documentElement.style.scrollBehavior;
     document.documentElement.style.scrollBehavior = 'auto';
     window.scrollBy(0, delta);
@@ -1821,13 +1781,14 @@ function setDockCollapsed(collapsed){
   }
   if(!collapsed) dockExpandedAtY = window.scrollY;
 }
-document.addEventListener('scroll', function(){
+function dockCollapseCheck(){
   var d = $('walkDock');
   if(!d || d.classList.contains('collapsed')) return;
-  if(Date.now() < dockProgrammaticUntil) return;
+  if(dockProgrammatic) return;
   var y = window.scrollY || document.documentElement.scrollTop || 0;
   if(Math.abs(y - dockExpandedAtY) > 32) setDockCollapsed(true);
-}, {passive:true, capture:true});
+}
+window.addEventListener('scroll', dockCollapseCheck, {passive:true});
 if(window.ResizeObserver){
   var dockRO = new ResizeObserver(function(){ syncDock(); });
   dockRO.observe($('walkDock'));
@@ -1836,12 +1797,25 @@ if(document.fonts && document.fonts.ready){
   document.fonts.ready.then(function(){ syncDock(); drawChart(); });
 }
 window.addEventListener('load', syncDock);
+var walkBuilt = false;
 function renderWalk(){
-  var html = '';
-  WALK.forEach(function(w, i){ html += '<button class="wstep'+(i===walkIndex?' active':'')+'" data-step="'+i+'">'+w.label+'</button>'; });
-  $('walkSteps').innerHTML = html;
-  var btns = $('walkSteps').querySelectorAll('.wstep');
-  for(var i=0;i<btns.length;i++){ btns[i].addEventListener('click', function(){ goStep(parseInt(this.getAttribute('data-step'),10)); }); }
+  /* Step buttons are built once and only re-classed on sync, so a
+     scroll-driven update never drops focus or flickers the list. */
+  if(!walkBuilt){
+    var html = '';
+    WALK.forEach(function(w, i){ html += '<button class="wstep" data-step="'+i+'">'+w.label+'</button>'; });
+    $('walkSteps').innerHTML = html;
+    var btns = $('walkSteps').querySelectorAll('.wstep');
+    for(var i=0;i<btns.length;i++){ btns[i].addEventListener('click', function(){ goStep(parseInt(this.getAttribute('data-step'),10)); }); }
+    walkBuilt = true;
+  }
+  var steps = $('walkSteps').querySelectorAll('.wstep');
+  for(var j=0;j<steps.length;j++){
+    var active = j === walkIndex;
+    steps[j].classList.toggle('active', active);
+    if(active) steps[j].setAttribute('aria-current','step');
+    else steps[j].removeAttribute('aria-current');
+  }
   $('walkCaption').textContent = walkIndex >= 0 ? WALK[walkIndex].caption : 'The page runs in walkthrough order: steps 1–7 are the case study, step 8 is Product + AI, step 9 is the live demo. Click a step, or press Next.';
   $('walkCount').textContent = walkIndex >= 0 ? ('Step ' + (walkIndex+1) + ' of 9') : '9 steps';
   $('walkPrev').disabled = walkIndex <= 0;
@@ -1849,14 +1823,130 @@ function renderWalk(){
   $('walkNext').textContent = walkIndex === WALK.length - 2 ? 'Finale: live demo →' : 'Next step →';
   syncDock();
 }
+function reducedMotion(){
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+/* Activation line: a step becomes current when its heading rises to
+   just below the sticky nav + dock, capped at 42% of the viewport so
+   the flip happens while the heading is in the upper screen. */
+function spyLine(){
+  var d = $('walkDock');
+  var dockH = d ? d.offsetHeight : 64;
+  return Math.min(window.innerHeight * 0.42, 60 + dockH + 96);
+}
+/* Scroll-spy: the current step is the last whose heading has crossed
+   the activation line. Continuation blocks (risk register, pilot
+   dashboard, AI jobs, the whole step 9 demo) sit between one step's
+   heading and the next, so they keep their step active throughout;
+   above step 1 is the neutral start state, below step 9 stays step 9. */
+function spyUpdate(){
+  if(spySuppressing) return;
+  if(dockProgrammatic) return;
+  var d = $('walkDock');
+  /* While expanded, the auto-collapse handler above owns the first
+     scroll movement; spy resumes with the collapsed dock geometry. */
+  if(d && !d.classList.contains('collapsed')) return;
+  var line = spyLine();
+  var candidate = -1, tops = [];
+  for(var i=0;i<WALK.length;i++){
+    var el = document.getElementById(WALK[i].target);
+    var top = el ? el.getBoundingClientRect().top : Infinity;
+    tops.push(top);
+    if(top <= line) candidate = i;
+  }
+  if(candidate === walkIndex){ spyHoldIndex = -1; return; }
+  if(candidate < walkIndex){
+    var curTop = tops[walkIndex];
+    if(spyHoldIndex === walkIndex && curTop <= spyHoldReleaseTop) return;
+    if(curTop <= line + 24) return; /* hysteresis at the boundary */
+  }
+  walkIndex = candidate;
+  spyHoldIndex = -1;
+  renderWalk();
+}
+window.addEventListener('scroll', spyUpdate, {passive:true});
+window.addEventListener('resize', function(){ spyUpdate(); });
+/* Poll fallback: if a scroll event is ever missed (scrollbar drag in
+   some embeds, restored position), the dock still resyncs within a
+   quarter second of the reader stopping. */
+var spyPolledY = -1;
+window.setInterval(function(){
+  var y = window.scrollY || document.documentElement.scrollTop || 0;
+  if(y === spyPolledY) return;
+  spyPolledY = y;
+  dockCollapseCheck();
+  spyUpdate();
+}, 250);
+/* Animated scroll to a section with scroll-spy suppressed until
+   arrival, so the dock settles on the destination without flickering
+   through the steps passed on the way. */
+function programmaticScrollTo(el, holdIndex){
+  var margin = el ? (parseFloat(window.getComputedStyle(el).scrollMarginTop) || 0) : 0;
+  var targetY = el ? (el.getBoundingClientRect().top + (window.scrollY || 0) - margin) : 0;
+  var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  targetY = Math.max(0, Math.min(maxY, targetY));
+  var token = ++spyScrollToken;
+  if(spyCheckTimer) window.clearInterval(spyCheckTimer);
+  spySuppressing = true;
+  spyHoldIndex = holdIndex;
+  spyHoldReleaseTop = margin + 64;
+  holdDockProgrammatic(2800);
+  window.scrollTo({top: targetY, behavior: reducedMotion() ? 'auto' : 'smooth'});
+  var ticks = 0, lastY = null, stillTicks = 0;
+  function arrive(){
+    if(spyCheckTimer){ window.clearInterval(spyCheckTimer); spyCheckTimer = null; }
+    spySuppressing = false;
+    holdDockProgrammatic(150);
+    dockExpandedAtY = window.scrollY || 0;
+    if(el && holdIndex >= 0) spyHoldReleaseTop = el.getBoundingClientRect().top + 64;
+    /* Landed far from the destination (e.g. scrollbar drag mid-flight):
+       resync to whatever is actually on screen. */
+    if(Math.abs((window.scrollY || 0) - targetY) > 80){
+      spyHoldIndex = -1;
+      clearDockProgrammatic();
+      spyUpdate();
+    }
+  }
+  function check(){
+    if(token !== spyScrollToken || !spySuppressing){
+      if(spyCheckTimer){ window.clearInterval(spyCheckTimer); spyCheckTimer = null; }
+      return;
+    }
+    ticks++;
+    var cy = window.scrollY || 0;
+    if(Math.abs(cy - targetY) <= 6){ arrive(); return; }
+    if(lastY !== null && Math.abs(cy - lastY) < 0.5) stillTicks++;
+    else stillTicks = 0;
+    lastY = cy;
+    if((ticks >= 7 && stillTicks >= 6) || ticks >= 52) arrive();
+  }
+  spyCheckTimer = window.setInterval(check, 50);
+}
+/* The reader grabbing the page mid-animation takes control back:
+   suppression and hold clear, and the dock syncs to the real position. */
+function spyInterrupt(){
+  if(!spySuppressing) return;
+  spyScrollToken++;
+  if(spyCheckTimer){ window.clearInterval(spyCheckTimer); spyCheckTimer = null; }
+  spySuppressing = false;
+  spyHoldIndex = -1;
+  clearDockProgrammatic();
+  spyUpdate();
+}
+window.addEventListener('wheel', spyInterrupt, {passive:true});
+window.addEventListener('touchmove', spyInterrupt, {passive:true});
+window.addEventListener('mousedown', function(e){
+  if(e.clientX > document.documentElement.clientWidth) spyInterrupt();
+});
+window.addEventListener('keydown', function(e){
+  if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].indexOf(e.key) >= 0) spyInterrupt();
+});
 function goStep(i){
   walkIndex = i;
-  dockProgrammaticUntil = Date.now() + 1400;
   renderWalk();
-  window.setTimeout(function(){ dockExpandedAtY = window.scrollY; }, 1450);
   var el = document.getElementById(WALK[i].target);
   if(el){
-    el.scrollIntoView({behavior:'smooth', block:'start'});
+    programmaticScrollTo(el, i);
     el.classList.remove('flash');
     void el.offsetWidth;
     el.classList.add('flash');
@@ -1867,6 +1957,21 @@ $('walkNext').addEventListener('click', function(){ if(walkIndex < WALK.length -
 $('walkToggle').addEventListener('click', function(){
   setDockCollapsed(!$('walkDock').classList.contains('collapsed'));
 });
+/* In-page anchors route through the same machinery so nav / hero jumps
+   settle on the right step instead of flickering past intermediates. */
+var ANCHOR_STEP = {'cs-customer':0, 'cs-pilot':6, 'live-demo':8};
+var anchorLinks = document.querySelectorAll('a[href^="#"]');
+for(var ai=0; ai<anchorLinks.length; ai++){
+  anchorLinks[ai].addEventListener('click', function(e){
+    var id = this.getAttribute('href').slice(1);
+    if(!(id in ANCHOR_STEP) && id !== 'qa' && id !== 'top') return;
+    e.preventDefault();
+    try{ history.replaceState(null, '', '#' + id); }catch(err){}
+    if(id in ANCHOR_STEP) goStep(ANCHOR_STEP[id]);
+    else if(id === 'qa'){ walkIndex = 8; renderWalk(); programmaticScrollTo(document.getElementById('qa'), 8); }
+    else { walkIndex = -1; renderWalk(); programmaticScrollTo(null, -1); }
+  });
+}
 
 /* ---------- Init ---------- */
 (function init(){
@@ -1882,6 +1987,10 @@ $('walkToggle').addEventListener('click', function(){
   updateSim(); highlightChips();
   drawChart();
   syncDock();
+  /* Sync to wherever the page loaded (restored scroll / hash landing);
+     at the hero this stays on the neutral start state. */
+  spyUpdate();
+  window.setTimeout(spyUpdate, 300);
 })();
 })();
 </script>
