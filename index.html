@@ -434,6 +434,337 @@ footer{margin-top:0}
 .footer-col a:hover{color:var(--ink)}
 .footer-col span{display:block;line-height:1.8}
 footer h3{border-top:1px solid var(--line)}
+
+/* ============================================================
+   Alignment & typography system — one rail, one type scale,
+   8pt spacing. Overrides the layered rules above.
+   Scale: display 84 / h2 48 / card-h2 28 / h3 20 / body 17 /
+   small 15 / caption 13 / eyebrow 12. Weights 400/500/600.
+   ============================================================ */
+:root{--container:1120px;--gutter:24px;--radius:20px}
+@media(max-width:560px){:root{--gutter:20px}}
+body{font-size:17px;line-height:1.6;letter-spacing:-.01em}
+h1,h2,h3,h4{text-wrap:balance;font-weight:600}
+p,li{text-wrap:pretty}
+.eyebrow,.qa-tag{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;line-height:1.5;text-transform:uppercase}
+.note{font-size:14px;line-height:1.65;font-weight:500}
+.ic.sm{width:16px;height:16px}
+.mono,table,.hero-stats b,.today-limit,.stat b,.balance-grid b,.sim-grid b,.kv b,
+.factor-head .f-score,.offer b,.merchant .m-avg,.chip-btn,.conf,.giant,.score-num b,
+.pilot-tile b,.risk-idx,.ai-job .j-num,input[type=number]{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+/* One alignment rail for nav, hero, main, footer */
+.nav-inner,.hero-inner,main,footer{width:min(var(--container),calc(100% - var(--gutter)*2));margin-inline:auto;padding-inline:0}
+.hero{padding-inline:0}
+main{padding-top:0;padding-bottom:32px}
+footer{padding-bottom:64px}
+.p-item.band,.paper-band{width:100vw;margin-left:calc(50% - 50vw);
+  padding-inline:max(var(--gutter),calc(50vw - 560px));padding-block:80px}
+section{margin-top:112px}
+#cs-pilot{margin-top:112px!important}
+
+/* Nav — baseline-aligned, 44px targets */
+.nav-inner{gap:32px}
+.wordmark{font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.nav .wordmark{font-size:20px}
+.nav-links{gap:4px}
+.nav-links a{font-size:14px;font-weight:500;letter-spacing:-.01em;padding:0 12px;min-height:44px;line-height:1}
+.nav-cta{min-height:44px;padding:0 18px!important;margin-left:16px;font-weight:600}
+
+/* Buttons & pills — optically centered, fixed heights */
+.btn{min-height:48px;padding:0 24px;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1;gap:8px}
+.btn.small{min-height:44px;padding:0 18px;font-size:14px}
+.hero-ctas .btn,.final-cta .btn{min-height:52px;padding:0 28px;font-size:16px}
+#acceptBtn{min-height:52px;padding:0 24px;font-size:16px}
+.wstep,.chip-btn{min-height:44px;padding:0 16px;font-size:13.5px;font-weight:600;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.sim-tag{font-size:12.5px;padding:8px 14px;line-height:1.4}
+
+/* Hero — display type, optically centered */
+.hero-grid{padding-top:96px}
+.hero-eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;line-height:1.6;margin:0 0 24px}
+.hero h1{font-size:clamp(48px,6.2vw,84px);font-weight:600;line-height:1.05;letter-spacing:-.028em;margin:0 auto;max-width:11.5ch}
+.hero h1 em{font-weight:500;letter-spacing:-.02em}
+.hero p.lede{margin:24px auto 0;max-width:58ch;font-size:20px;line-height:1.6;letter-spacing:-.01em}
+.hero-ctas{margin-top:32px;gap:12px}
+.hero-sim{margin-top:16px}
+.hero-stats{gap:48px;margin:64px auto 0;max-width:none}
+.hero-stats b{font-size:clamp(30px,3.2vw,38px);font-weight:600;letter-spacing:-.025em;line-height:1.12;
+  min-height:calc(2*1.12em);display:flex;align-items:flex-start;justify-content:center}
+.hero-stats small{margin:12px auto 0;max-width:30ch;font-size:14px;line-height:1.55}
+
+/* Today panel — spans the rail, two aligned columns */
+.today{max-width:none;width:100%;margin:64px auto 0;padding:40px;border-radius:24px;
+  display:grid;grid-template-columns:1.05fr .95fr;column-gap:56px;
+  grid-template-areas:"head rows" "limit rows" "link rows"}
+.today-head{grid-area:head}
+.today .eyebrow{line-height:1.5}
+.today-shop{font-size:20px;font-weight:600;letter-spacing:-.015em;margin-top:12px;line-height:1.35}
+.today-meta{font-size:14px;margin-top:4px;line-height:1.5}
+.today-limit{grid-area:limit;font-size:clamp(48px,5.5vw,64px);font-weight:600;letter-spacing:-.03em;margin-top:40px;line-height:1.05}
+.today-limit small{font-size:12px;font-weight:600;letter-spacing:.12em;line-height:1.5;margin-bottom:12px}
+.today-rows{grid-area:rows;border-top:none;margin-top:0}
+.today-row{padding:20px 0;gap:16px}
+.today-row:first-child{padding-top:4px}
+.today-row b{font-size:16px;font-weight:600;line-height:1.45}
+.today-row span{font-size:14px;line-height:1.6;margin-top:4px}
+.today a{grid-area:link;align-self:end;margin-top:24px;font-size:15px;font-weight:600;line-height:1;min-height:44px}
+
+/* Section heads — eyebrow / title / standfirst on one rhythm */
+.sec-head{align-items:flex-end;gap:24px;margin-bottom:32px;flex-wrap:nowrap}
+.sec-head>div{flex:1 1 auto;min-width:0}
+.sec-head>.btn{flex:none;margin-bottom:4px}
+.sec-head .eyebrow{margin-bottom:12px}
+.sec-head h2{margin:0;font-size:clamp(34px,4.2vw,48px);font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.sec-head p{margin:16px 0 0;font-size:17px;line-height:1.6;max-width:60ch}
+.card{padding:32px;border-radius:var(--radius)}
+.card .sec-head{margin-bottom:24px}
+.card .sec-head h2{font-size:28px;letter-spacing:-.02em;line-height:1.18}
+.card .sec-head p{font-size:15px;line-height:1.6;margin-top:8px}
+.grid2{gap:24px;align-items:stretch}
+.grid2b{gap:24px;align-items:stretch}
+.card .grid2b{gap:32px;align-items:start}
+.grid2>.card{display:flex;flex-direction:column}
+.grid2>.card:first-child .note{margin-top:auto!important;padding-top:16px}
+
+/* Walkthrough dock */
+.walk{margin-top:64px;padding:16px 24px;border-radius:var(--radius)}
+.walk-head{gap:16px}
+.walk-head b{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.4}
+.walk-head .wcount{font-size:12px;letter-spacing:.1em;line-height:1.5}
+.walk-steps{gap:8px;margin-top:16px}
+#walkCaption{margin:16px 0 0!important;font-size:14px;line-height:1.65}
+
+/* Merchant tabs — equal height, footers on one line */
+.switcher{gap:24px}
+.merchant{padding:24px;border-radius:var(--radius);display:flex;flex-direction:column;height:100%}
+.merchant .m-top{gap:16px;margin-bottom:24px;width:100%}
+.avatar{width:48px;height:48px}
+.merchant .m-name{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.01em}
+.merchant .m-meta{font-size:14px;line-height:1.5;margin-top:4px}
+.merchant .m-avg{font-size:15px;font-weight:600;line-height:1.5;margin-top:auto;padding-top:16px}
+
+/* Chart + stats — labels fixed-height so numerals share a baseline */
+canvas#chart{height:256px}
+.legend{gap:24px;margin-top:16px;font-size:13.5px;line-height:1.5}
+.legend>span{display:inline-flex;align-items:center;gap:8px}
+.dot{margin-right:0}
+.stat-row{gap:16px;margin-top:32px}
+.stat{padding-top:16px}
+.stat small,.balance-grid small,.sim-grid small,.pilot-tile small{font-size:12px;font-weight:600;letter-spacing:.08em;line-height:1.4;text-transform:uppercase}
+.stat small{height:32px}
+.stat b{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:8px}
+.stat span{display:block;font-size:13px;line-height:1.5;margin-top:4px}
+
+/* Underwriting — label/value rows on shared baselines */
+.card.uw h3{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.4;margin:32px 0 8px}
+.ai-toggle{gap:16px;padding:16px;border-radius:16px;margin-bottom:24px;align-items:center}
+.ai-toggle b{font-size:15px;font-weight:600;line-height:1.4}
+.ai-toggle .note{font-size:14px;line-height:1.6;margin-top:4px}
+.score-wrap{gap:24px;align-items:center}
+.score-ring{width:120px;height:120px}
+.score-ring::after{inset:8px}
+.score-num b{font-size:32px;font-weight:600;letter-spacing:-.02em}
+.score-num small{font-size:11px;letter-spacing:.1em;margin-top:6px}
+.kv{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:baseline;padding:12px 0;font-size:15px;line-height:1.5}
+.kv b{font-weight:600;white-space:nowrap}
+.factor{margin-top:20px}
+.factor-head{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:baseline;font-size:14px;line-height:1.5}
+.factor-head .f-title{font-weight:600}
+.factor-head .f-score{color:#C9C0B4;font-weight:600;white-space:nowrap;text-align:right}
+.factor-head .f-note{grid-column:1/-1;color:#CFC8BE;font-weight:500;margin-top:2px}
+.bar{margin-top:8px}
+
+/* Triggers — equal columns, offers pinned to one baseline */
+.trigger-rail{grid-template-columns:repeat(3,1fr);border-radius:var(--radius)}
+.trigger{padding:32px}
+.t-icon{margin-bottom:24px}
+.trigger h3{font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.35;min-height:calc(2*1.35em)}
+.trigger p{margin:12px 0 0;font-size:15px;line-height:1.65}
+.conf{margin-top:16px;font-size:12px;letter-spacing:.08em;line-height:1.5}
+.offer{padding-top:24px}
+.offer-inner{padding-top:20px}
+.offer b{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+.offer small{font-size:13.5px;line-height:1.6;margin-top:8px;min-height:calc(3*1.6em)}
+.offer .btn{margin-top:16px;min-height:48px}
+
+/* Draw flow */
+.balance-grid{gap:24px;margin-bottom:8px}
+.balance-grid>div{padding-top:16px}
+.balance-grid b{font-size:32px;font-weight:600;letter-spacing:-.025em;line-height:1.15;margin-top:8px}
+label.flabel{font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.4;margin:24px 0 8px}
+.amount-row input[type=number]{height:52px;padding:0 16px;font-size:20px;font-weight:600;border-radius:14px;line-height:1}
+input[type=range]{height:44px}
+.chips{gap:8px;margin-top:8px}
+select{height:52px;padding:0 16px;font-size:15px;font-weight:500;border-radius:14px;line-height:1.4}
+.sim-box{padding:28px;border-radius:var(--radius);margin-top:24px}
+.sim-box h3{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.4;margin:0 0 24px}
+.sim-grid{gap:24px}
+.sim-grid small{height:32px}
+.sim-grid b{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:8px}
+.sim-box p{font-size:14.5px;line-height:1.65;margin:24px 0 0}
+.alert{padding:16px 20px;border-radius:16px;font-size:14.5px;line-height:1.6;margin-top:16px}
+.card .grid2b .note{line-height:1.65}
+
+/* Tables — fixed columns, numeric right, edges flush with card padding */
+table{table-layout:fixed;font-size:15px}
+th{font-size:12px;font-weight:600;letter-spacing:.08em;line-height:1.4;padding:0 12px 12px;vertical-align:bottom;overflow-wrap:normal;word-break:normal}
+td{padding:12px;line-height:1.55;vertical-align:baseline}
+th:first-child,td:first-child{padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+#ledgerBody td:nth-child(2){overflow-wrap:anywhere}
+section[aria-label="Advance time simulator"] .grid2 .card:last-child th{font-size:11px;letter-spacing:.05em}
+section[aria-label="Advance time simulator"] .grid2 .card:last-child th:nth-child(1){width:15%}
+section[aria-label="Advance time simulator"] .grid2 .card:last-child th:nth-child(2){width:33%}
+section[aria-label="Advance time simulator"] .grid2 .card:last-child th:nth-child(3){width:22%}
+section[aria-label="Advance time simulator"] .grid2 .card:last-child th:nth-child(4){width:30%}
+.card>div>.scrollbox table th:nth-child(1){width:14%}
+.card>div>.scrollbox table th:nth-child(2){width:26%}
+.card>div>.scrollbox table th:nth-child(3){width:20%}
+.card>div>.scrollbox table th:nth-child(4){width:20%}
+.card>div>.scrollbox table th:nth-child(5){width:20%}
+#scheduleBody td:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
+.pill{font-size:11px;font-weight:600;letter-spacing:.06em;line-height:1.4;padding:4px 10px;white-space:nowrap}
+.scrollbox{max-height:320px}
+.empty{padding:24px;border-radius:16px;font-size:14.5px;line-height:1.65}
+.empty b{font-size:15px;font-weight:600;line-height:1.4;margin-bottom:8px;gap:8px}
+.guard-banner{padding:16px 20px;border-radius:16px;font-size:14.5px;line-height:1.6;margin-bottom:16px;gap:12px}
+.simlog{font-size:14.5px;line-height:1.65}
+.simlog li{margin-bottom:8px}
+section[aria-label="Advance time simulator"] .grid2+.card{margin-top:24px!important}
+
+/* AI jobs */
+.ai-jobs{gap:48px}
+.ai-job{padding:24px 0 0}
+.ai-job .j-num{font-size:12px;letter-spacing:.1em;line-height:1.5}
+.ai-job .j-icon{margin:24px 0 16px}
+.ai-job h3{font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.35}
+.ai-job p{margin:12px 0 0;font-size:15.5px;line-height:1.7}
+
+/* Pitch — one editorial measure */
+.pitch-head .eyebrow{margin-bottom:16px}
+.pitch-head h2{font-size:clamp(40px,5vw,56px);font-weight:600;letter-spacing:-.025em;line-height:1.08;margin:0}
+.pitch-head .note{font-size:17px;line-height:1.6;max-width:60ch;margin-top:16px!important}
+.p-item{grid-template-columns:64px 1fr;gap:40px;padding:56px 0}
+.p-num{font-size:28px;line-height:1.2;padding-top:6px}
+.p-item h3{font-size:clamp(30px,3.4vw,36px);font-weight:560;letter-spacing:-.015em;line-height:1.15;margin:0 0 16px}
+.p-item p,.p-item li{font-size:17px;line-height:1.72;max-width:64ch}
+.p-item ul{margin:16px 0 0;padding-left:20px}
+.p-item li{margin-bottom:10px}
+.p-item li:last-child{margin-bottom:0}
+.p-item ul+p,.p-item p+ul{margin-top:16px!important}
+.p-item strong{font-weight:600}
+.giant{font-size:clamp(56px,7.5vw,96px);font-weight:600;letter-spacing:-.03em;line-height:1.05;margin:8px 0 16px}
+.giant-label{font-size:12px!important;font-weight:600;letter-spacing:.1em;line-height:1.6;max-width:none;margin:0 0 32px!important}
+.pullquote{font-size:clamp(30px,4vw,42px);line-height:1.35;max-width:880px;margin:88px auto;padding:0}
+.pullquote cite{margin-top:24px;font-size:12px;letter-spacing:.12em;line-height:1.5}
+.kill{padding:20px 24px;border-radius:16px;margin-top:24px;font-size:15.5px;line-height:1.65;max-width:64ch}
+
+/* Risks / pilot / Q&A */
+.risk-row{grid-template-columns:64px 1fr 1.35fr;gap:8px 40px;padding:32px 0}
+.risk-idx{font-size:13px;letter-spacing:.06em;line-height:1.5;padding-top:6px}
+.risk-row h4{font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.4}
+.risk-row p{margin:8px 0 0;font-size:15px;line-height:1.65}
+.risk-row .mit{font-size:15px;line-height:1.7}
+.risk-row .mit b{font-weight:600}
+.pilot-grid{gap:16px}
+.pilot-tile{padding:24px;border-radius:var(--radius);display:flex;flex-direction:column}
+.pilot-tile small{height:32px}
+.pilot-tile b{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-top:12px}
+.pilot-tile span{font-size:14px;line-height:1.65;margin-top:8px}
+.kill-tile b{font-size:32px;letter-spacing:-.025em}
+.pilot-plan{gap:32px;margin-top:48px}
+.pilot-plan>div{padding-top:20px}
+.pilot-plan b{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.4}
+.pilot-plan p{margin:8px 0 0;font-size:15px;line-height:1.65}
+.qa-item{padding:40px 0}
+.qa-item h4{margin:12px 0 0;font-size:clamp(28px,3.2vw,34px);font-weight:560;letter-spacing:-.015em;line-height:1.2}
+.qa-item p{margin:16px 0 0;font-size:17px;line-height:1.72;max-width:64ch}
+
+/* Final CTA + footer — columns on the rail */
+.final-cta{padding:96px 0;margin-top:112px}
+.final-cta h2{font-size:clamp(40px,5.6vw,64px);font-weight:600;letter-spacing:-.028em;line-height:1.08;max-width:12ch}
+.final-cta p{margin:24px auto 0;font-size:17px;line-height:1.65;max-width:52ch}
+.final-cta .btn{margin-top:32px}
+.footer-grid{gap:48px;padding:48px 0 40px;align-items:start}
+.footer-grid .wordmark{font-size:20px;line-height:1.2}
+.footer-grid p{margin:16px 0 0;max-width:34ch;font-size:14px;font-weight:500;line-height:1.65;color:var(--muted)}
+.footer-col h4{margin:4px 0 8px;font-size:12px;font-weight:600;letter-spacing:.1em;line-height:1.5}
+.footer-col a,.footer-col span{display:flex;align-items:center;min-height:44px;font-size:14.5px;font-weight:500;line-height:1.5;color:var(--muted)}
+footer h3{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.4;padding-top:40px;margin:0 0 16px}
+footer>p{max-width:92ch;margin:0 0 16px;font-size:13.5px;line-height:1.75}
+footer>p:last-child{color:var(--ink);font-weight:600;font-size:15px;margin-top:32px}
+
+/* Mobile — same rails, same rhythm */
+@media(max-width:900px){
+  .trigger-rail{grid-template-columns:1fr}
+  .today{display:block}
+  .today-rows{border-top:1px solid rgba(255,255,255,.16);margin-top:32px}
+  .today-row:first-child{padding-top:20px}
+  .trigger h3{min-height:0}
+  .offer small{min-height:0}
+}
+@media(max-width:700px){
+  section{margin-top:72px}
+  #cs-pilot{margin-top:72px!important}
+  .nav-inner{gap:8px}
+  .nav .wordmark{font-size:18px}
+  .nav-links a{padding:0 8px;font-size:14px}
+  .nav-cta{margin-left:8px;padding:0 16px!important}
+  .hero-grid{padding-top:64px}
+  .hero-eyebrow{font-size:12px;letter-spacing:.09em;line-height:1.7;max-width:none;text-wrap:balance;margin-bottom:20px}
+  .hero h1{font-size:48px;letter-spacing:-.025em;line-height:1.06}
+  .hero p.lede{font-size:18px;line-height:1.65;margin-top:20px}
+  .hero-ctas{flex-direction:column;align-items:center;gap:12px;margin-top:32px}
+  .hero-ctas .btn{width:min(320px,100%)}
+  .hero-stats{grid-template-columns:1fr;gap:32px;margin-top:56px}
+  .hero-stats b{min-height:0;font-size:34px;justify-content:center}
+  .hero-stats small{margin-top:8px}
+  .today{margin-top:56px;padding:24px}
+  .today-limit{font-size:48px;margin-top:32px}
+  .walk{margin-top:48px;padding:16px}
+  .walk-nav .btn{font-size:13px;padding:0 8px}
+  .sec-head{margin-bottom:24px;flex-wrap:wrap}
+  .sec-head h2{font-size:34px}
+  .sec-head p{font-size:16px;margin-top:12px}
+  .card{padding:24px}
+  .grid2,.grid2b,.card .grid2b{gap:16px}
+  .switcher{gap:16px}
+  .stat-row{gap:20px 16px}
+  .stat b{font-size:22px}
+  .score-wrap{gap:20px}
+  .score-ring{width:112px;height:112px}
+  .trigger{padding:24px}
+  .balance-grid{gap:20px}
+  .balance-grid b{font-size:28px}
+  .sim-box{padding:24px}
+  .sim-grid{gap:16px}
+  .sim-grid small{height:auto}
+  table{font-size:14px}
+  th{font-size:11px;letter-spacing:.06em;padding:0 8px 12px}
+  td{padding:12px 8px}
+  .ai-jobs{gap:0}
+  .ai-job{padding:24px 0}
+  .pitch-head h2{font-size:38px}
+  .p-item{grid-template-columns:1fr;gap:12px;padding:40px 0}
+  .p-num{font-size:24px;padding-top:0}
+  .p-item h3{font-size:30px;margin-bottom:12px}
+  .p-item p,.p-item li{font-size:16.5px}
+  .giant{font-size:54px}
+  .pullquote{margin:64px auto;font-size:30px}
+  .p-item.band,.paper-band{padding-block:56px}
+  .risk-row{grid-template-columns:1fr;gap:8px;padding:24px 0}
+  .pilot-grid{gap:12px}
+  .pilot-tile small{height:auto}
+  .kill-tile b{font-size:28px}
+  .pilot-plan{gap:24px;margin-top:40px}
+  .qa-item{padding:32px 0}
+  .qa-item h4{font-size:28px}
+  .qa-item p{font-size:16.5px}
+  .final-cta{padding:72px 0;margin-top:72px}
+  .final-cta h2{font-size:40px}
+  .final-cta p{font-size:16px}
+  .footer-grid{gap:32px;padding:40px 0 32px}
+}
 </style>
 </head>
 <body>
@@ -1116,8 +1447,9 @@ function drawChart(){
   if(reduce || !window.requestAnimationFrame){ drawChartFrame(1); return; }
   if(chartAnimId) cancelAnimationFrame(chartAnimId);
   var start = null;
-  function step(t){ if(start===null) start = t; var pr = Math.min(1,(t-start)/750); drawChartFrame(1-Math.pow(1-pr,3)); if(pr<1) chartAnimId = requestAnimationFrame(step); }
+  function step(t){ if(start===null) start = t; var pr = Math.min(1,(t-start)/550); drawChartFrame(1-Math.pow(1-pr,3)); if(pr<1) chartAnimId = requestAnimationFrame(step); }
   chartAnimId = requestAnimationFrame(step);
+  setTimeout(function(){ drawChartFrame(1); }, 650);
 }
 function drawChartFrame(progress){
   var s = cur(), cv = $('chart'), ctx = cv.getContext('2d');
@@ -1130,16 +1462,18 @@ function drawChartFrame(progress){
   var data = s.series, max = 0, i;
   for(i=0;i<data.length;i++) if(data[i].amount>max) max=data[i].amount;
   max = max*1.12;
-  var padL=8, padR=8, padT=16, padB=24, cw=W-padL-padR, ch=H-padT-padB;
+  var padL=48, padR=4, padT=12, padB=28, cw=W-padL-padR, ch=H-padT-padB;
   function X(idx){ return padL + cw*(idx/(data.length-1)); }
   function Y(v){ return padT + ch*(1 - v/max); }
   ctx.strokeStyle = dark ? 'rgba(255,255,255,.10)' : 'rgba(25,25,25,.09)'; ctx.lineWidth=1;
-  ctx.fillStyle = dark ? '#bdb4a6' : '#5c5c60'; ctx.font='600 12px -apple-system, system-ui, sans-serif';
+  ctx.fillStyle = dark ? '#bdb4a6' : '#5c5c60'; ctx.font='500 12px Inter, -apple-system, system-ui, sans-serif';
+  ctx.textAlign='right'; ctx.textBaseline='middle';
   for(var g=0; g<=3; g++){
     var gv = max*g/3, gy = Y(gv);
     ctx.beginPath(); ctx.moveTo(padL,gy); ctx.lineTo(W-padR,gy); ctx.stroke();
-    ctx.fillText('₹'+NUM.format(Math.round(gv/1000))+'k', padL, gy-3);
+    ctx.fillText('₹'+NUM.format(Math.round(gv/1000))+'k', padL-10, gy);
   }
+  ctx.textBaseline='alphabetic';
   for(i=0;i<data.length;i++){ if(data[i].weekend){ ctx.fillStyle = dark?'rgba(200,117,85,.16)':'rgba(200,117,85,.10)'; ctx.fillRect(X(i)-cw/data.length/2, padT, cw/data.length, ch); } }
   ctx.save(); ctx.beginPath(); ctx.rect(0,0,padL+cw*progress,H); ctx.clip();
   ctx.beginPath();
@@ -1157,10 +1491,11 @@ function drawChartFrame(progress){
   ctx.strokeStyle = dark ? '#F4F1EC' : '#191919'; ctx.lineWidth=2.4; ctx.lineJoin='round'; ctx.stroke();
   ctx.restore();
   ctx.fillStyle = dark ? '#bdb4a6' : '#5c5c60';
-  ctx.fillText('90 days ago', padL, H-5);
-  var mid='45 days ago'; ctx.fillText(mid, W/2 - ctx.measureText(mid).width/2, H-5);
+  ctx.textAlign='left'; ctx.fillText('90 days ago', padL, H-6);
+  ctx.textAlign='center'; ctx.fillText('45 days ago', padL+cw/2, H-6);
   var endLbl = REF_DATE.toLocaleDateString('en-IN',{day:'numeric', month:'short'});
-  ctx.fillText(endLbl, W-padR-ctx.measureText(endLbl).width, H-5);
+  ctx.textAlign='right'; ctx.fillText(endLbl, W-padR, H-6);
+  ctx.textAlign='left';
 }
 
 function renderUnderwriting(){
@@ -1198,7 +1533,7 @@ function renderUnderwriting(){
   var fh='';
   p.factors.forEach(function(f){
     var noteText = f.note.replace('{activeDays}', s.activeDays);
-    fh += '<div class="factor"><div class="factor-head"><span>'+f.label+' <span style="color:#CFC8BE;font-weight:600">— '+noteText+'</span></span><span>'+f.score+'/100 · '+f.weight+'% weight</span></div><div class="bar"><i style="width:'+f.score+'%"></i></div></div>';
+    fh += '<div class="factor"><div class="factor-head"><span class="f-title">'+f.label+'</span><span class="f-score">'+f.score+'/100 · '+f.weight+'% weight</span><span class="f-note">'+noteText+'</span></div><div class="bar"><i style="width:'+f.score+'%"></i></div></div>';
   });
   $('factors').innerHTML = fh;
 }
